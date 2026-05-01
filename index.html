@@ -1,0 +1,3619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词科学记忆 | English Vocabulary Master</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: #fff;
+            color: #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .panel {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Login Screen */
+        #loginScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        .login-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .login-box h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .login-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .login-box .btn {
+            width: 100%;
+        }
+        .login-error {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .login-hint {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 15px;
+        }
+
+        /* Unit Selection */
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .unit-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .unit-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.2);
+        }
+        .unit-card.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .unit-card .unit-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .unit-card .unit-count {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Flashcards */
+        .flashcard-container {
+            perspective: 1000px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .flashcard-back {
+            background: white;
+            transform: rotateY(180deg);
+            color: #333;
+        }
+        .flashcard-word {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .flashcard-phonetic {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .flashcard-meaning {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .flashcard-example {
+            font-size: 1em;
+            color: #666;
+            text-align: center;
+            max-width: 90%;
+        }
+        .flashcard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+        }
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        /* Quiz Mode */
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .quiz-question {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .quiz-option {
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        .quiz-option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+        .quiz-option.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .quiz-progress {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Spelling Mode */
+        .spelling-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .spelling-hint {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        .spelling-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5em;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .spelling-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .spelling-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        .spelling-input.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        /* List Mode */
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .word-item {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .word-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .word-item .word-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .word-item .word-meaning {
+            color: #666;
+            font-size: 0.95em;
+        }
+        .word-item .word-example {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Progress */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .progress-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+        }
+
+        .control-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .search-box {
+            padding: 10px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1em;
+            width: 300px;
+            max-width: 100%;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .mode-btn {
+            padding: 8px 20px;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2em;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .result-message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .result-message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Settings */
+        .settings-section {
+            margin-bottom: 30px;
+        }
+        .settings-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        .setting-label {
+            font-weight: 500;
+        }
+        .setting-desc {
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* Storage indicator */
+        .storage-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #e8f5e9;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #2e7d32;
+        }
+        .storage-indicator.warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .flashcard { height: 300px; }
+            .flashcard-word { font-size: 1.8em; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .stats-bar { gap: 10px; }
+            .unit-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container">
+        <div class="login-box">
+            <h2>🔐 密码保护</h2>
+            <p style="color: #666; margin-bottom: 20px;">请输入密码以访问学习内容</p>
+            <input type="password" id="passwordInput" placeholder="请输入密码" onkeypress="if(event.key==='Enter')attemptLogin()">
+            <button class="btn" onclick="attemptLogin()">进入学习</button>
+            <div id="loginError" class="login-error"></div>
+            <div class="login-hint" id="loginHint">
+                首次访问？请设置密码<br>
+                <button class="btn btn-secondary btn-small" onclick="showSetupMode()" style="margin-top: 10px;">设置密码</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <header>
+            <h1>🎓 英语单词科学记忆</h1>
+            <p>基于认知科学的多模态记忆训练系统</p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalWords">0</span>
+                    <span class="stat-label">总单词数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="learnedWords">0</span>
+                    <span class="stat-label">已学习</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="masteredWords">0</span>
+                    <span class="stat-label">已掌握</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="studyStreak">0</span>
+                    <span class="stat-label">连续天数</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('browse')">📚 单词浏览</button>
+                <button class="nav-tab" onclick="switchTab('flashcard')">🎴 记忆卡片</button>
+                <button class="nav-tab" onclick="switchTab('quiz')">📝 选择测试</button>
+                <button class="nav-tab" onclick="switchTab('spelling')">✏️ 拼写练习</button>
+                <button class="nav-tab" onclick="switchTab('progress')">📊 学习进度</button>
+                <button class="nav-tab" onclick="switchTab('settings')">⚙️ 设置</button>
+            </div>
+
+            <!-- Browse Panel -->
+            <div class="panel active" id="browse-panel">
+                <div class="control-bar">
+                    <input type="text" class="search-box" placeholder="🔍 搜索单词或中文释义..." oninput="searchWords(this.value)">
+                    <select id="unitSelect" class="search-box" onchange="filterByUnit(this.value)">
+                        <option value="all">全部单元</option>
+                    </select>
+                </div>
+                <div class="word-list" id="wordList"></div>
+            </div>
+
+            <!-- Flashcard Panel -->
+            <div class="panel" id="flashcard-panel">
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="setFlashcardMode('en-cn')">英→中</button>
+                    <button class="mode-btn" onclick="setFlashcardMode('cn-en')">中→英</button>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-face flashcard-front">
+                            <div class="flashcard-word" id="fcWord"></div>
+                            <div class="flashcard-phonetic" id="fcPhonetic"></div>
+                            <div style="margin-top: 20px; opacity: 0.7;">点击翻转</div>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <div class="flashcard-meaning" id="fcMeaning"></div>
+                            <div class="flashcard-example" id="fcExample"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn btn-secondary" onclick="prevCard()">← 上一个</button>
+                    <button class="btn btn-danger" onclick="markCard('hard')">困难</button>
+                    <button class="btn btn-success" onclick="markCard('easy')">简单</button>
+                    <button class="btn btn-secondary" onclick="nextCard()">下一个 →</button>
+                </div>
+                <div style="text-align: center; margin-top: 15px; color: #666;">
+                    <span id="fcProgress"></span>
+                </div>
+            </div>
+
+            <!-- Quiz Panel -->
+            <div class="panel" id="quiz-panel">
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="setQuizMode('en-cn')">看英文选中文</button>
+                    <button class="mode-btn" onclick="setQuizMode('cn-en')">看中文选英文</button>
+                    <button class="mode-btn" onclick="setQuizMode('sentence')">选词填空</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-progress" id="quizProgress"></div>
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div id="quizResult"></div>
+                    <div class="flashcard-controls">
+                        <button class="btn" onclick="nextQuestion()" id="nextBtn" style="display:none;">下一题 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spelling Panel -->
+            <div class="panel" id="spelling-panel">
+                <div class="spelling-container">
+                    <div class="spelling-hint" id="spellingHint"></div>
+                    <div style="color: #666; margin-bottom: 20px;" id="spellingMeaning"></div>
+                    <input type="text" class="spelling-input" id="spellingInput" placeholder="输入单词..." onkeypress="if(event.key==='Enter')checkSpelling()">
+                    <div class="flashcard-controls">
+                        <button class="btn" onclick="checkSpelling()">检查</button>
+                        <button class="btn btn-secondary" onclick="showHint()">提示</button>
+                        <button class="btn btn-secondary" onclick="nextSpelling()">跳过</button>
+                    </div>
+                    <div id="spellingResult"></div>
+                </div>
+            </div>
+
+            <!-- Progress Panel -->
+            <div class="panel" id="progress-panel">
+                <div class="progress-stats" id="progressStats"></div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="panel" id="settings-panel">
+                <div class="settings-section">
+                    <h3>🔐 密码设置</h3>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">修改密码</div>
+                            <div class="setting-desc">更改访问密码</div>
+                        </div>
+                        <button class="btn btn-secondary btn-small" onclick="showChangePassword()">修改</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>💾 数据存储</h3>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">当前存储方式</div>
+                            <div class="setting-desc">IndexedDB - 安全可靠的大容量存储</div>
+                        </div>
+                        <span class="storage-indicator" id="storageIndicator">✅ 正常</span>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">学习进度</div>
+                            <div class="setting-desc" id="storageStats">已保存的学习数据统计</div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">导出数据</div>
+                            <div class="setting-desc">将学习进度导出为 JSON 文件</div>
+                        </div>
+                        <button class="btn btn-secondary btn-small" onclick="exportData()">导出</button>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">导入数据</div>
+                            <div class="setting-desc">从 JSON 文件导入学习进度</div>
+                        </div>
+                        <button class="btn btn-secondary btn-small" onclick="importData()">导入</button>
+                        <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)">
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">清除所有进度</div>
+                            <div class="setting-desc" style="color: #dc3545;">此操作不可恢复！</div>
+                        </div>
+                        <button class="btn btn-danger btn-small" onclick="clearAllProgress()">清除</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>📖 关于</h3>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">存储方案说明</div>
+                            <div class="setting-desc">本应用使用 IndexedDB 存储学习数据，Cookie 存储认证信息</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // Password Authentication Module
+        // ==========================================
+        
+        const AUTH_COOKIE_NAME = 'vocab_auth';
+        const DEFAULT_PASSWORD_HASH = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'; // SHA-256 of '123456'
+        const COOKIE_EXPIRY_DAYS = 30;
+        
+        // Simple SHA-256 implementation for browser compatibility
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        
+        function setCookie(name, value, days) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+            document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/;SameSite=Strict`;
+        }
+        
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+        
+        function deleteCookie(name) {
+            document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+        }
+        
+        let isSetupMode = false;
+        
+        async function checkAuth() {
+            const authCookie = getCookie(AUTH_COOKIE_NAME);
+            const storedHash = localStorage.getItem('vocab_password_hash');
+            
+            if (!storedHash) {
+                // First time user - show setup mode
+                isSetupMode = true;
+                document.getElementById('loginHint').innerHTML = `
+                    首次访问！请设置您的密码<br>
+                    <span style="color: #888; font-size: 0.8em;">（密码将加密存储在浏览器本地）</span>
+                `;
+                return false;
+            }
+            
+            if (authCookie) {
+                const inputHash = await sha256(authCookie + storedHash);
+                if (inputHash === storedHash) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        async function attemptLogin() {
+            const passwordInput = document.getElementById('passwordInput');
+            const password = passwordInput.value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (!password) {
+                errorDiv.textContent = '请输入密码';
+                return;
+            }
+            
+            const storedHash = localStorage.getItem('vocab_password_hash');
+            
+            if (isSetupMode) {
+                // Setting up new password
+                if (password.length < 4) {
+                    errorDiv.textContent = '密码长度至少4位';
+                    return;
+                }
+                
+                const randomSalt = Math.random().toString(36).substring(2);
+                const combined = password + randomSalt;
+                const hash = await sha256(combined);
+                
+                localStorage.setItem('vocab_password_hash', hash);
+                localStorage.setItem('vocab_password_salt', randomSalt);
+                
+                // Auto login after setup
+                setCookie(AUTH_COOKIE_NAME, password, COOKIE_EXPIRY_DAYS);
+                showMainApp();
+                return;
+            }
+            
+            // Login attempt
+            const salt = localStorage.getItem('vocab_password_salt') || '';
+            const inputHash = await sha256(password + salt);
+            
+            if (inputHash === storedHash) {
+                setCookie(AUTH_COOKIE_NAME, password, COOKIE_EXPIRY_DAYS);
+                showMainApp();
+            } else {
+                errorDiv.textContent = '密码错误';
+                passwordInput.value = '';
+            }
+        }
+        
+        function showSetupMode() {
+            isSetupMode = true;
+            document.getElementById('loginHint').innerHTML = `
+                设置新密码<br>
+                <span style="color: #888; font-size: 0.8em;">（密码将加密存储在浏览器本地）</span>
+            `;
+        }
+        
+        function showChangePassword() {
+            const newPassword = prompt('请输入新密码（至少4位）:');
+            if (!newPassword || newPassword.length < 4) {
+                alert('密码长度至少4位');
+                return;
+            }
+            
+            const confirmPassword = prompt('请再次输入新密码:');
+            if (newPassword !== confirmPassword) {
+                alert('两次输入的密码不一致');
+                return;
+            }
+            
+            (async () => {
+                const salt = Math.random().toString(36).substring(2);
+                const hash = await sha256(newPassword + salt);
+                localStorage.setItem('vocab_password_hash', hash);
+                localStorage.setItem('vocab_password_salt', salt);
+                
+                // Update cookie
+                setCookie(AUTH_COOKIE_NAME, newPassword, COOKIE_EXPIRY_DAYS);
+                alert('密码修改成功！');
+            })();
+        }
+        
+        function showMainApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            initApp();
+        }
+
+        // ==========================================
+        // IndexedDB Storage Module
+        // ==========================================
+        
+        const DB_NAME = 'VocabMasterDB';
+        const DB_VERSION = 1;
+        let db = null;
+        
+        async function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                
+                request.onerror = () => {
+                    console.error('IndexedDB error:', request.error);
+                    reject(request.error);
+                };
+                
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    
+                    // Progress store for word learning status
+                    if (!database.objectStoreNames.contains('progress')) {
+                        const progressStore = database.createObjectStore('progress', { keyPath: 'word' });
+                        progressStore.createIndex('learned', 'learned', { unique: false });
+                        progressStore.createIndex('mastered', 'mastered', { unique: false });
+                        progressStore.createIndex('difficult', 'difficult', { unique: false });
+                        progressStore.createIndex('lastReview', 'lastReview', { unique: false });
+                    }
+                    
+                    // Statistics store for daily learning stats
+                    if (!database.objectStoreNames.contains('statistics')) {
+                        const statsStore = database.createObjectStore('statistics', { keyPath: 'date' });
+                        statsStore.createIndex('date', 'date', { unique: true });
+                    }
+                    
+                    // Settings store
+                    if (!database.objectStoreNames.contains('settings')) {
+                        database.createObjectStore('settings', { keyPath: 'key' });
+                    }
+                };
+            });
+        }
+        
+        async function getProgress(word) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['progress'], 'readonly');
+                const store = transaction.objectStore('progress');
+                const request = store.get(word);
+                
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+        
+        async function saveProgress(word, data) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['progress'], 'readwrite');
+                const store = transaction.objectStore('progress');
+                const request = store.put({ word, ...data, lastReview: Date.now() });
+                
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+        
+        async function getAllProgress() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['progress'], 'readonly');
+                const store = transaction.objectStore('progress');
+                const request = store.getAll();
+                
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+        
+        async function getProgressStats() {
+            const all = await getAllProgress();
+            return {
+                learned: all.filter(p => p.learned).length,
+                mastered: all.filter(p => p.mastered).length,
+                difficult: all.filter(p => p.difficult).length,
+                total: all.length
+            };
+        }
+        
+        async function updateStatistics(date, wordsLearned, wordsReviewed) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['statistics'], 'readwrite');
+                const store = transaction.objectStore('statistics');
+                
+                const getRequest = store.get(date);
+                getRequest.onsuccess = () => {
+                    const existing = getRequest.result || { date, wordsLearned: 0, wordsReviewed: 0 };
+                    existing.wordsLearned += wordsLearned;
+                    existing.wordsReviewed += wordsReviewed;
+                    
+                    const putRequest = store.put(existing);
+                    putRequest.onsuccess = () => resolve(existing);
+                    putRequest.onerror = () => reject(putRequest.error);
+                };
+                getRequest.onerror = () => reject(getRequest.error);
+            });
+        }
+        
+        async function exportAllData() {
+            const progress = await getAllProgress();
+            const stats = await new Promise((resolve, reject) => {
+                const transaction = db.transaction(['statistics'], 'readonly');
+                const store = transaction.objectStore('statistics');
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+            
+            return {
+                exportDate: new Date().toISOString(),
+                version: 1,
+                progress,
+                statistics: stats
+            };
+        }
+        
+        async function importAllData(data) {
+            if (!data || data.version !== 1) {
+                throw new Error('无效的数据格式');
+            }
+            
+            // Clear existing data
+            await clearAllProgressInternal();
+            
+            // Import progress
+            const transaction = db.transaction(['progress', 'statistics'], 'readwrite');
+            const progressStore = transaction.objectStore('progress');
+            const statsStore = transaction.objectStore('statistics');
+            
+            for (const p of data.progress) {
+                progressStore.put(p);
+            }
+            
+            for (const s of data.statistics) {
+                statsStore.put(s);
+            }
+            
+            return new Promise((resolve, reject) => {
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(transaction.error);
+            });
+        }
+        
+        async function clearAllProgressInternal() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['progress', 'statistics'], 'readwrite');
+                transaction.objectStore('progress').clear();
+                transaction.objectStore('statistics').clear();
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(transaction.error);
+            });
+        }
+        
+        async function clearAllProgress() {
+            if (!confirm('确定要清除所有学习进度吗？此操作不可恢复！')) {
+                return;
+            }
+            await clearAllProgressInternal();
+            await updateStatsDisplay();
+            alert('所有学习进度已清除');
+        }
+        
+        function exportData() {
+            (async () => {
+                try {
+                    const data = await exportAllData();
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `vocab-backup-${new Date().toISOString().split('T')[0]}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                } catch (e) {
+                    alert('导出失败: ' + e.message);
+                }
+            })();
+        }
+        
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+        
+        async function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            try {
+                const text = await file.text();
+                const data = JSON.parse(text);
+                await importAllData(data);
+                await updateStatsDisplay();
+                alert('数据导入成功！');
+            } catch (e) {
+                alert('导入失败: ' + e.message);
+            }
+            
+            event.target.value = '';
+        }
+
+        // ==========================================
+        // Main Application
+        // ==========================================
+        
+        // Vocabulary Data
+        const vocabularyData = {
+  "Unit 1": [
+    {
+      "word": "acutely",
+      "chinese": "严重的，激烈的",
+      "example": "剧烈地，尖锐地 There was an acute shortage of scientists."
+    },
+    {
+      "word": "astronautics",
+      "chinese": "天文学",
+      "example": "天文学家 天文学的 宇航的，航天的 宇航学"
+    },
+    {
+      "word": "avidity",
+      "chinese": "渴望地",
+      "example": "热望 I pursued electronics avidly. bias be biased against"
+    },
+    {
+      "word": "偏向于；偏见",
+      "chinese": "对……有偏见的",
+      "example": "My early education biased me for sciences over arts. botany botanic"
+    },
+    {
+      "word": "植物学",
+      "chinese": "植物的，植物学的",
+      "example": "By age ten, I had a strong interest in astronomy, botany, and electronics. calling 职业"
+    },
+    {
+      "word": "challenging",
+      "chinese": "挑战",
+      "example": "有挑战性的 It simultaneously challenges one intellectually and physically. chemicals"
+    },
+    {
+      "word": "chemistry",
+      "chinese": "化学元素",
+      "example": "化学家 化学 I mixed chemicals in our third floor bathroom and wondered just how it"
+    },
+    {
+      "word": "chore",
+      "chinese": "杂务",
+      "example": "I hope there was a better way to deal with the chore of writing and reading research proposals. congregate"
+    },
+    {
+      "word": "congregation",
+      "chinese": "聚集",
+      "example": "集会 Volcanoes tend to congregate in the South Pacific. consistency"
+    },
+    {
+      "word": "consistent",
+      "chinese": "连贯性，一致性",
+      "example": "一致的 I wanted to be a mathematician for the sake of its consistency. convert"
+    },
+    {
+      "word": "cultivation",
+      "chinese": "培养，陶冶",
+      "example": "有修养的人 教养，培养 This country has many outstanding scientists whose interests in science"
+    },
+    {
+      "word": "declination",
+      "chinese": "衰退；减少",
+      "example": "倾斜，偏差 Sadly, our public"
+    },
+    {
+      "word": "dedication",
+      "chinese": "有奉献精神的",
+      "example": "奉献 奉献（精神） Talented and"
+    },
+    {
+      "word": "definitely",
+      "chinese": "明确地，肯定地",
+      "example": "I definitely did not want to do any of the things that I saw most people doing in Hattiesburg. destiny"
+    },
+    {
+      "word": "devise",
+      "chinese": "设计",
+      "example": "The challenge of research lies in devising the questions"
+    },
+    {
+      "word": "drastic",
+      "chinese": "迅猛地",
+      "example": "激烈的，猛烈的 The cost of computers is drastically reduced. electrical appliances"
+    },
+    {
+      "word": "elegantly",
+      "chinese": "典雅，高雅",
+      "example": "典雅的，高雅的 高雅地，优美地 The animals satisfied a sense of wonder by their beauty and elegance."
+    },
+    {
+      "word": "endeavor",
+      "chinese": "努力，尝试",
+      "example": "We must often rely on the experience of others to get our start in a new endeavor. enroll"
+    },
+    {
+      "word": "enrollment",
+      "chinese": "注册；招生",
+      "example": "招生人数，在校学生 数 I was enrolled in the computer science option in MIT’s electrical"
+    },
+    {
+      "word": "be exposed to",
+      "chinese": "接触",
+      "example": "暴露 接触到，暴露于 After exposure to some psychology, I found myself asking questions about"
+    },
+    {
+      "word": "fractal geometry",
+      "chinese": "分形几何",
+      "example": "Fractal geometry celebrates the"
+    },
+    {
+      "word": "giant panda",
+      "chinese": "大熊猫",
+      "example": ""
+    },
+    {
+      "word": "gorilla",
+      "chinese": "大猩猩",
+      "example": ""
+    },
+    {
+      "word": "idealist",
+      "chinese": "理想主义的",
+      "example": "理想主义 理想主义者 Science would be a romantic and idealistic adventure."
+    },
+    {
+      "word": "inextricably",
+      "chinese": "无法摆脱地，难分难",
+      "example": "解地 It shows that poverty and crime are inextricably intertwined. ingenuity"
+    },
+    {
+      "word": "intertwine",
+      "chinese": "交织",
+      "example": "It seems today that"
+    },
+    {
+      "word": "irresistible",
+      "chinese": "不可抵抗的",
+      "example": "I became aware of the revolution in basic physics, and this became an irresistible attraction. landscape"
+    },
+    {
+      "word": "lime",
+      "chinese": "石灰",
+      "example": "At the dinner table he would do simple demonstrations like adding lime to milk and we would watch it separate."
+    },
+    {
+      "word": "linear equations",
+      "chinese": "线性方程",
+      "example": ""
+    },
+    {
+      "word": "livelihood",
+      "chinese": "生计",
+      "example": "Geology has the broadest reach and is more fun to do than any other professional means of livelihood I know of."
+    },
+    {
+      "word": "变成现实",
+      "chinese": "唯物主义，唯物论",
+      "example": "唯物论的；追求物质 利益的 It is those moments when experiments work well or ideas materialize that"
+    },
+    {
+      "word": "miscellaneous",
+      "chinese": "杂集",
+      "example": "各色各样的 I reserved my passion to a mess of ill-fitting miscellanea. muster"
+    },
+    {
+      "word": "nurture",
+      "chinese": "培养",
+      "example": "Talented and dedicated teachers aroused my interest in science and math, and nurtured my then undiscovered talents. oceanography"
+    },
+    {
+      "word": "oceanographer",
+      "chinese": "海洋学",
+      "example": "海洋学家"
+    },
+    {
+      "word": "paradise",
+      "chinese": "天堂",
+      "example": ""
+    },
+    {
+      "word": "penicillin",
+      "chinese": "青霉素",
+      "example": "Scientists were heroes—they had split the atom and discovered penicillin. planet 行星"
+    },
+    {
+      "word": "potential",
+      "chinese": "潜力",
+      "example": "有潜力的，潜在的 We believe in your creative potential. By this stage you should have identified potential users of your product."
+    },
+    {
+      "word": "quantum mechanics",
+      "chinese": "量子力学",
+      "example": ""
+    },
+    {
+      "word": "realm",
+      "chinese": "王国，领域",
+      "example": "They enabled me to become an explorer both in the intellectual and physical realms. rebellious"
+    },
+    {
+      "word": "rebellion",
+      "chinese": "叛逆的",
+      "example": "反叛者；反叛 叛乱，反抗 In my heart I am rebellious. The rebels have escaped in the confusion."
+    },
+    {
+      "word": "role model",
+      "chinese": "榜样",
+      "example": "I became a scientist to be a role model and teacher of science for Black and other minority youth. saxophonist"
+    },
+    {
+      "word": "simultaneously",
+      "chinese": "同时地",
+      "example": "Some people can handle two tasks simultaneously as competently as if they were doing them one after the other."
+    },
+    {
+      "word": "species",
+      "chinese": "物种",
+      "example": "I help fight for the future of all species. spectacular 惊人的，壮观的"
+    },
+    {
+      "word": "tinker with",
+      "chinese": "鼓捣者",
+      "example": "鼓捣 I like to tinker with computers. transferee transfer"
+    },
+    {
+      "word": "转行者，转专业者",
+      "chinese": "转移，转学",
+      "example": "I warmly recommend it as an activity rich in interesting problems for transferees from other fields of science. tropical"
+    },
+    {
+      "word": "turbulence",
+      "chinese": "狂暴的",
+      "example": "狂暴，动荡 The need for defense drew me from work on pure science into the turbulent activities of unexpected"
+    },
+    {
+      "word": "tyrannical",
+      "chinese": "专横",
+      "example": "暴君 残暴的 Tyranny had"
+    },
+    {
+      "word": "invalid",
+      "chinese": "有效性，效度",
+      "example": "有效的 无效的 Applications are not only the main reason why the community supports"
+    },
+    {
+      "word": "volcanism",
+      "chinese": "火山",
+      "example": "火山的 火山活动 Volcanism, lightning,"
+    },
+    {
+      "word": "wilderness",
+      "chinese": "荒野",
+      "example": "I became a field biologist out of love for animals and a preference for a quiet life in the wilderness."
+    }
+  ],
+  "Unit 2": [
+    {
+      "word": "albeit",
+      "chinese": "虽然",
+      "example": "No child is too young to play and therefore to engage in engineering, albeit of a primitive kind. He accepted the job, albeit reluctantly."
+    },
+    {
+      "word": "amplification",
+      "chinese": "放大",
+      "example": "They want to amplify and broadcast their voice. appreciate 鉴赏；感激"
+    },
+    {
+      "word": "arbitration",
+      "chinese": "任意地",
+      "example": "任意的 任意性 It is possible to solve the puzzle by arbitrarily choosing a piece and then"
+    },
+    {
+      "word": "atom",
+      "chinese": "原子",
+      "example": "They studied long and hard to master the knowledge of atoms and molecules, stresses and strains, heat and power, currents and voltages, bits and bytes."
+    },
+    {
+      "word": "bits and bytes",
+      "chinese": "比特与字节",
+      "example": ""
+    },
+    {
+      "word": "blocks",
+      "chinese": "积木",
+      "example": "They want to stack blocks and cans and boxes. calculation calculate"
+    },
+    {
+      "word": "capacity",
+      "chinese": "容量",
+      "example": "What kind of bridge or tunnel might be best for a given crossing depends on many factors, including river bottom conditions, shipping requirements and traffic capacity."
+    },
+    {
+      "word": "castle",
+      "chinese": "城堡",
+      "example": "I compare engineering design to making sand castles or lacing up shoes or eating cookies or solving jigsaw puzzles. chaotic"
+    },
+    {
+      "word": "chaos",
+      "chinese": "混乱的",
+      "example": "混乱 The situation of the city is still chaotic. By simplifying your life in this way, you reduce the stress and chaos in your life."
+    },
+    {
+      "word": "competitiveness",
+      "chinese": "有竞争性的",
+      "example": "竞争"
+    },
+    {
+      "word": "comprehension",
+      "chinese": "可以理解的",
+      "example": "理解 理解力 The excitement of engineering is immediately apparent and fully comprehendible."
+    },
+    {
+      "word": "concrete",
+      "chinese": "混凝土",
+      "example": ""
+    },
+    {
+      "word": "cookies",
+      "chinese": "曲奇饼干",
+      "example": ""
+    },
+    {
+      "word": "constrain",
+      "chinese": "限制",
+      "example": "约束 The different ways in which a bridge alone could be designed and constructed are virtually"
+    },
+    {
+      "word": "convention",
+      "chinese": "传统的",
+      "example": "传统 The conventional wisdom"
+    },
+    {
+      "word": "current",
+      "chinese": "电流",
+      "example": ""
+    },
+    {
+      "word": "curricula",
+      "chinese": "课程",
+      "example": ""
+    },
+    {
+      "word": "do a disservice",
+      "chinese": "损害",
+      "example": "帮倒忙 We would do our children a disservice if we control their playful activities. diversity"
+    },
+    {
+      "word": "diverse",
+      "chinese": "多样性",
+      "example": "多样的 Much has been said and written about the declining numbers of and disappointing lack of diversity among college students"
+    },
+    {
+      "word": "element",
+      "chinese": "基本的",
+      "example": "元素"
+    },
+    {
+      "word": "embed",
+      "chinese": "嵌入，深入",
+      "example": "The idea of playfulness is embedded in engineering through the"
+    },
+    {
+      "word": "be engaged in",
+      "chinese": "从事",
+      "example": "从事于，忙于 No child is too young to play and therefore to engage in engineering. All the students are actively engaged in"
+    },
+    {
+      "word": "equation",
+      "chinese": "等于",
+      "example": "方程式 Engineers themselves are understandably reluctant to equate their professional activity with mere child’s play."
+    },
+    {
+      "word": "be essential to",
+      "chinese": "本质，精华",
+      "example": "本质的 至关重要的 Children do experience the essence of engineering in their earliest activities."
+    },
+    {
+      "word": "fierce",
+      "chinese": "凶猛地",
+      "example": "凶猛的 Competition between companies is fierce. fundamental 根本的"
+    },
+    {
+      "word": "humanize",
+      "chinese": "使人性化",
+      "example": "I compare engineering design to making sand castles or solving jigsaw puzzles not to trivialize it but to humanize it. imaginary"
+    },
+    {
+      "word": "unimaginative",
+      "chinese": "虚构的",
+      "example": "富有想象力的 想象力 无想象力的"
+    },
+    {
+      "word": "implementation",
+      "chinese": "器械，工具",
+      "example": "实施 They must agree on which implements to allow. They have decided to implement the plan."
+    },
+    {
+      "word": "explicit",
+      "chinese": "暗含的",
+      "example": "明确的 One of the implicit challenges is to finish the puzzle as efficiently as possible. insufficient"
+    },
+    {
+      "word": "sufficient",
+      "chinese": "不充分的",
+      "example": "充分的 Many students have insufficient mathematics and science backgrounds to gain entrance to engineering school."
+    },
+    {
+      "word": "integration",
+      "chinese": "使一体化",
+      "example": "一体化，整合 The ideas of engineering should be integrated into the curricula not only of high schools but also of middle and primary"
+    },
+    {
+      "word": "jigsaw puzzle",
+      "chinese": "拼图游戏",
+      "example": ""
+    },
+    {
+      "word": "launch",
+      "chinese": "使下水，发射，发",
+      "example": "起 The rocket was successfully launched yesterday. locomotives"
+    },
+    {
+      "word": "maintain",
+      "chinese": "保持",
+      "example": "Grown-up engineering, which is as old as civilization, maintains the youth, vigor and imagination of a child. majestic"
+    },
+    {
+      "word": "manipulation",
+      "chinese": "操控，操纵",
+      "example": "操控，处理 They manipulate equations, not blocks. microbe 微生物"
+    },
+    {
+      "word": "modeling",
+      "chinese": "建模",
+      "example": ""
+    },
+    {
+      "word": "molecule",
+      "chinese": "分子",
+      "example": ""
+    },
+    {
+      "word": "oversee",
+      "chinese": "监管",
+      "example": "A team leader is appointed to oversee the project. paucity 缺乏"
+    },
+    {
+      "word": "pervasive",
+      "chinese": "遍及",
+      "example": "普遍的，渗透的 Design pervades the lives of children and adults alike; virtually nothing that we do goes untouched by it."
+    },
+    {
+      "word": "prerequisite",
+      "chinese": "必要条件，先决",
+      "example": "条件 After all, even preschool children have the prerequisites in their play for appreciating exactly what engineering is: design."
+    },
+    {
+      "word": "primitive",
+      "chinese": "原始的，简单的",
+      "example": "No child is too young to play and to engage in engineering, albeit of a primitive kind. recreational recreation"
+    },
+    {
+      "word": "消遣的",
+      "chinese": "消遣，娱乐",
+      "example": "Only an agreed-upon set of rules is likely to produce a recreational activity that is not chaotic. reliability"
+    },
+    {
+      "word": "reliable",
+      "chinese": "可靠性",
+      "example": "可靠的 They design and build real towers and bridges that test the limits of reliability and safety."
+    },
+    {
+      "word": "reluctantly",
+      "chinese": "不情愿的",
+      "example": "不情愿 不情愿地 Engineers themselves are understandably reluctant to equate their professional"
+    },
+    {
+      "word": "retain",
+      "chinese": "保留",
+      "example": "Many engineers retain a certain childlike fascination with the elemental structure of the world and with what can be done with timber and concrete and steel—or with"
+    },
+    {
+      "word": "strain",
+      "chinese": "压力，拉力",
+      "example": ""
+    },
+    {
+      "word": "stress",
+      "chinese": "压力",
+      "example": ""
+    },
+    {
+      "word": "tedious",
+      "chinese": "枯燥的",
+      "example": "I know of no one who works jigsaw puzzles in this tedious and unimaginative way. timber"
+    },
+    {
+      "word": "transpiration",
+      "chinese": "发生",
+      "example": "蒸发 More often than not ，these arguments transpire due to our choice of words rather than our points of view."
+    },
+    {
+      "word": "trivial",
+      "chinese": "轻视",
+      "example": "琐碎的 I compare engineering design to making sand castles or lacing up shoes or eating cookies or solving jigsaw puzzles not to"
+    },
+    {
+      "word": "tunnel",
+      "chinese": "隧道",
+      "example": ""
+    },
+    {
+      "word": "ubiquity",
+      "chinese": "无所不在的",
+      "example": "普遍存在 Indeed, design is ubiquitous throughout their school day, even in their before-and after-school activities."
+    },
+    {
+      "word": "viability",
+      "chinese": "可行的",
+      "example": "可行性 Everyone must agree that the project is viable—that is, the project is worth doing, and the time and cost estimates are reliable."
+    },
+    {
+      "word": "voltage",
+      "chinese": "电压",
+      "example": ""
+    }
+  ],
+  "Unit 3": [
+    {
+      "word": "acknowledgement",
+      "chinese": "承认",
+      "example": "承认；致谢 The sixth and"
+    },
+    {
+      "word": "analogy",
+      "chinese": "类似；类比",
+      "example": "This enables them to grasp analogies between current problems they face and established ones that may suggest new solutions. analysis"
+    },
+    {
+      "word": "analyst",
+      "chinese": "分析",
+      "example": "分析的 分析师 It is rarely possible for scientists to do a cost-benefit analysis of what projects to"
+    },
+    {
+      "word": "anomalous",
+      "chinese": "异常的",
+      "example": "When anomalous experimental results arise, it is important for investigators to take them seriously and not brush them aside. ascribe to"
+    },
+    {
+      "word": "avoidance",
+      "chinese": "避免",
+      "example": "Interest, excitement, and the avoidance of boredom provide motivation to work hard. breakthrough 突破"
+    },
+    {
+      "word": "cognition",
+      "chinese": "认知的",
+      "example": "认知 The first three classes all involve cognitive habits, that is, ones tied to basic thinking processes of problem solving and learning."
+    },
+    {
+      "word": "collaborator",
+      "chinese": "协作的",
+      "example": "合作 合作者，协作者 Most scientific research today is collaborative, so that having smart collaborators organized"
+    },
+    {
+      "word": "compile",
+      "chinese": "编纂, 编制",
+      "example": "I compiled a list of habits recommended by the distinguished group"
+    },
+    {
+      "word": "disconfirmation",
+      "chinese": "证实, 证明",
+      "example": ""
+    },
+    {
+      "word": "证明（假设等）",
+      "chinese": "不成立",
+      "example": "The injunction to “confirm early, disconfirm late” goes against the methodological advice of Karl Popper that scientists should set out to refute their own ideas."
+    },
+    {
+      "word": "crucial",
+      "chinese": "至关重要的",
+      "example": "Improved consumer confidence is crucial to an economic recovery. detect detection"
+    },
+    {
+      "word": "distinguish",
+      "chinese": "出类拔萃的",
+      "example": "区分 He quit his job at Cornell, ending a distinguished academic career. Some people find it difficult to distinguish"
+    },
+    {
+      "word": "distraction",
+      "chinese": "使（人）分心",
+      "example": "干扰，分心 Don’t distract me while I’m driving!"
+    },
+    {
+      "word": "empirical",
+      "chinese": "实证的",
+      "example": "It would take an enormous amount of empirical research to establish that the above habits really are ones that lead to scientific success."
+    },
+    {
+      "word": "exemplification",
+      "chinese": "举例说明",
+      "example": "例证 One would have to produce a substantial data base of scientists, ordinary as well as illustrious, with records of the extent to which"
+    },
+    {
+      "word": "facilities",
+      "chinese": "促进，有助于",
+      "example": "设施 Visual representations may facilitate analogical and other kinds of inference. formulate"
+    },
+    {
+      "word": "formulation",
+      "chinese": "策划，构想",
+      "example": ""
+    },
+    {
+      "word": "foster",
+      "chinese": "培养",
+      "example": "Working with others can foster a scientific career. homogeneous 同种类的，同性"
+    },
+    {
+      "word": "hypothetical",
+      "chinese": "假说，假设",
+      "example": ""
+    },
+    {
+      "word": "illustrious",
+      "chinese": "著名的，杰出的",
+      "example": "They are the most illustrious scientists of the century. inherently 内在地，固有地"
+    },
+    {
+      "word": "injunction",
+      "chinese": "训诫，劝告",
+      "example": "The injunction goes against the metho- dological advice of Karl Popper. instrument 器械，器具"
+    },
+    {
+      "word": "intensity",
+      "chinese": "强烈地",
+      "example": "强烈的 增强 强度 Successful scientists possess a set of"
+    },
+    {
+      "word": "interactive",
+      "chinese": "互动性",
+      "example": "互动 互动的 Science is not just a psychological and sociological process, but also involves"
+    },
+    {
+      "word": "legion",
+      "chinese": "众多，大量",
+      "example": "Case studies rarely address the question of what made these"
+    },
+    {
+      "word": "manipulative",
+      "chinese": "操纵",
+      "example": "操纵 操纵的 Scientific explanations and technological breakthroughs often involve the discovery"
+    },
+    {
+      "word": "mechanism",
+      "chinese": "机制",
+      "example": "The Army has set up mechanisms to help jobless ex-soldiers get work. When a person is ill, the body’s natural defense mechanisms come into operation."
+    },
+    {
+      "word": "mentor",
+      "chinese": "导师，指导者",
+      "example": "She has been invited to assume the role of mentor. methodological methodology"
+    },
+    {
+      "word": "方法论的",
+      "chinese": "方法论",
+      "example": "There are a few methodological issues we need to discuss. motivated motivate"
+    },
+    {
+      "word": "motive",
+      "chinese": "有积极性的",
+      "example": "激励 动力 动机 Fun and exciting projects can keep scientists"
+    },
+    {
+      "word": "novelty",
+      "chinese": "新奇的，新颖的",
+      "example": "新颖 Creativity in science and technology usually involves putting together ideas in novel combinations."
+    },
+    {
+      "word": "persistent",
+      "chinese": "坚持不懈，执着",
+      "example": "坚持不懈的 Scientists have a third class of habits involving persistence. peripheral"
+    },
+    {
+      "word": "premature",
+      "chinese": "过早地",
+      "example": "成熟的 不成熟的 早熟的 It allows a research project to develop without"
+    },
+    {
+      "word": "property",
+      "chinese": "特性",
+      "example": "A radio signal has both electrical and magnetic properties. provoke provocative"
+    },
+    {
+      "word": "激起，挑起",
+      "chinese": "挑衅的",
+      "example": "Taking risks to do non-standard research can provoke fear of failure. pursue pursuit"
+    },
+    {
+      "word": "追求",
+      "chinese": "追求（的事业）",
+      "example": "She plans to pursue a career in science."
+    },
+    {
+      "word": "refute",
+      "chinese": "驳倒",
+      "example": "Scientists should set out to refute their own ideas. representation represent"
+    },
+    {
+      "word": "表现形式",
+      "chinese": "代表；表现",
+      "example": "Visual representations may facilitate"
+    },
+    {
+      "word": "routine",
+      "chinese": "常规，例行公事",
+      "example": "The players had to change their daily routine and lifestyle. setbacks 挫折"
+    },
+    {
+      "word": "skeptic",
+      "chinese": "怀疑的",
+      "example": "怀疑论者，怀疑 者 Others are skeptical of that interpretation. strategy"
+    },
+    {
+      "word": "strategic",
+      "chinese": "战略, 策略",
+      "example": "战略的 Seeking novel mechanisms is often a good strategy. substantial"
+    },
+    {
+      "word": "substance",
+      "chinese": "大量的",
+      "example": "内容 The document requires substantial changes. systematically 有系统地"
+    },
+    {
+      "word": "trite",
+      "chinese": "老生常谈的",
+      "example": "I was skeptical that they would come up with anything less trite than work hard and be smart. workshop"
+    }
+  ],
+  "Unit 4": [
+    {
+      "word": "abstraction",
+      "chinese": "抽象的",
+      "example": "抽象性，抽象化 It gave too much weight to what children say they enjoy, rather than stretching them to develop their capacity for abstract"
+    },
+    {
+      "word": "accusation",
+      "chinese": "指控，指责",
+      "example": ""
+    },
+    {
+      "word": "apartheid",
+      "chinese": "隔离",
+      "example": "This is contributing towards what Perks describes as “educational apartheid.” appall appalling"
+    },
+    {
+      "word": "使惊恐",
+      "chinese": "骇人听闻的",
+      "example": "This would have appalled Snow, who came from a lower middle-class background and grew up with few material advantages. backbone"
+    },
+    {
+      "word": "bail out of",
+      "chinese": "保释",
+      "example": "摆脱出来 Independent schools are bailing out of the new science GCSE in favour of the international GCSE."
+    },
+    {
+      "word": "barbarism",
+      "chinese": "野蛮",
+      "example": "Human beings are capable of moving from barbarism to civilisation by using their intellectual and moral capacities. commentator"
+    },
+    {
+      "word": "commentary",
+      "chinese": "评论员",
+      "example": "评论 评论（文章） The controversy has been turned over and pulled apart by commentators from all"
+    },
+    {
+      "word": "compass",
+      "chinese": "界限，范围",
+      "example": "This question is beyond the compass of today’s human mind. conflate 合并，混合"
+    },
+    {
+      "word": "controversial",
+      "chinese": "争议",
+      "example": "有争议的 The Snow/Leavis controversy raised the most profound questions about the nature of education and what we expect it to achieve."
+    },
+    {
+      "word": "counter",
+      "chinese": "反击的",
+      "example": "His counter-lecture was astonishingly"
+    },
+    {
+      "word": "courteous",
+      "chinese": "礼貌",
+      "example": "彬彬有礼的 Arnold was responding—with infinitely more courtesy than Leavis—to an earlier lecture by T. H. Huxley."
+    },
+    {
+      "word": "dictation",
+      "chinese": "命令，要求;",
+      "example": "口述 听写；口述 The British system dictates that the children would be pushed towards the “traditional"
+    },
+    {
+      "word": "discrete",
+      "chinese": "不相关联的；",
+      "example": "离散的 He argued that it treated science as a branch of media studies, rather than as a group of discrete bodies of knowledge to be"
+    },
+    {
+      "word": "disdainfully",
+      "chinese": "鄙视，轻蔑",
+      "example": "鄙视的，轻蔑的 鄙视地，轻蔑地 The gentlemanly disdain for science that irritated Huxley and Snow was nothing to"
+    },
+    {
+      "word": "dismiss",
+      "chinese": "不予考虑",
+      "example": "不予理会；解散 Snow was right to criticise the supercilious dismissal of science as not fit for gentlemen."
+    },
+    {
+      "word": "distinctively",
+      "chinese": "区别",
+      "example": "特殊的 有区别地，与众不 同地 “The Two Cultures” exhibits an utter lack of"
+    },
+    {
+      "word": "don",
+      "chinese": "（牛津、剑桥大学",
+      "example": "的）教师 He is a history don at Cambridge. enquiry 探究"
+    },
+    {
+      "word": "equation",
+      "chinese": "等式",
+      "example": ""
+    },
+    {
+      "word": "eternity",
+      "chinese": "不朽的",
+      "example": "永恒，不朽 To his eternal credit, he said that the text should be published as it stood. fellowship"
+    },
+    {
+      "word": "fellow",
+      "chinese": "研究员职位; 研究",
+      "example": "奖学金 研究员 His fellowship"
+    },
+    {
+      "word": "forsake",
+      "chinese": "放弃",
+      "example": "To forsake good for the sake of gold is not for me. holocaust 浩劫"
+    },
+    {
+      "word": "infant",
+      "chinese": "婴儿期",
+      "example": "婴儿 Most of their children die in infancy. He came to England in his infancy."
+    },
+    {
+      "word": "inferiority",
+      "chinese": "下等的；自卑的",
+      "example": "低人一等；自卑； 次品 Humanities professors who sneered at science as an inferior branch of learning"
+    },
+    {
+      "word": "intellect",
+      "chinese": "知识分子",
+      "example": "才智 His theme was the dangerously wide gap that had opened up between scientists and “literary intellectuals.”"
+    },
+    {
+      "word": "intensify",
+      "chinese": "强烈，强度",
+      "example": "强烈的 加强，强化，激化 Such was the intensity of debate that it might be supposed that these were age-old"
+    },
+    {
+      "word": "libel",
+      "chinese": "诽谤",
+      "example": "Both publishers, seeking to avoid an action for libel, contacted Snow to ask if he required any changes. He claimed he had been libelled in an"
+    },
+    {
+      "word": "literate",
+      "chinese": "素养；读写能力",
+      "example": "具备读写能力的 The three disciplines of chemistry, physics and biology were conflated as “scientific literacy.”"
+    },
+    {
+      "word": "major",
+      "chinese": "多数",
+      "example": "主要的；主修科目 The majority of science teachers in schools lacked a relevant degree. mediocre"
+    },
+    {
+      "word": "mediocrity",
+      "chinese": "平庸的",
+      "example": "平庸，庸才 Although Snow had been trained as a scientist before becoming a writer, his novels were mediocre."
+    },
+    {
+      "word": "mount",
+      "chinese": "登上",
+      "example": "On May 7, 1959, the celebrated novelist C. P. Snow mounted the podium in the Senate House in Cambridge to deliver that year’s Rede Lecture."
+    },
+    {
+      "word": "perception",
+      "chinese": "意识到",
+      "example": "感觉，洞察力 In September, 2006, such an attempt was finally made, in response to a perceived crisis in science education."
+    },
+    {
+      "word": "podium",
+      "chinese": "讲台",
+      "example": "On May 7 1959, the celebrated novelist C. P. Snow mounted the podium in the Senate House in Cambridge to deliver that year’s Rede Lecture."
+    },
+    {
+      "word": "provocative",
+      "chinese": "挑衅，激起",
+      "example": "煽动的，挑衅的 No one could have predicted the extent of the debate that “The Two Cultures” provoked."
+    },
+    {
+      "word": "pungent",
+      "chinese": "尖刻的",
+      "example": "The old debate between arts and sciences, to which they gave the most pungent expression, is now completely out of date. The article is written in a pungent style."
+    },
+    {
+      "word": "recount",
+      "chinese": "详细叙述，讲述",
+      "example": "The Nobel Prize-winning scientist Sir Andrew Huxley recounts that, when he switched from classics to physics, the headmaster of Westminster School accused"
+    },
+    {
+      "word": "revulsion",
+      "chinese": "厌恶",
+      "example": "“I respect you for the strength of your aesthetic revulsion,” he said. She felt a deep sense of revulsion at the violence."
+    },
+    {
+      "word": "rigour",
+      "chinese": "苛刻",
+      "example": "The academic rigour that characterised all kinds of teaching is also largely a thing of the past. The crime will be treated with the full"
+    },
+    {
+      "word": "rivalry",
+      "chinese": "对手，敌手；",
+      "example": "竞争的，敌对的； 与……竞争 竞争，对抗 Science now faces the charge that it is only"
+    },
+    {
+      "word": "rumbustious",
+      "chinese": "喧闹的",
+      "example": "T. H. Huxley was known as “Darwin’s Bulldog” for his rumbustious defence of evolution. season with"
+    },
+    {
+      "word": "seasoning",
+      "chinese": "给……加调料",
+      "example": "调味品 His counter-lecture was so astonishingly vitriolic, seasoned with an almost toxic dose of the most vulgar abuse…"
+    },
+    {
+      "word": "sneer",
+      "chinese": "讥笑",
+      "example": "You may sneer, but a lot of people like this kind of music. snobbery snob"
+    },
+    {
+      "word": "snobbish",
+      "chinese": "势利",
+      "example": "势利眼 势利的 The British system, he argued, forced children to specialise at an unusually early"
+    },
+    {
+      "word": "specialise",
+      "chinese": "主修",
+      "example": "He decided to specialise in engineering. steer 引向 The bright boys were expected to read"
+    },
+    {
+      "word": "supercilious",
+      "chinese": "高傲的",
+      "example": "Snow was right to criticise the supercilious dismissal of science as not fit for gentlemen. His manner is supercilious and arrogant. superior"
+    },
+    {
+      "word": "superiority",
+      "chinese": "更优越的",
+      "example": "优越 Science now faces the charge that it is only one way of understanding the world, not necessarily superior to rival conceptions."
+    },
+    {
+      "word": "suspicious",
+      "chinese": "疑心",
+      "example": "怀疑的 More importantly, the gentlemanly disdain for science that irritated Huxley and Snow was as nothing to the extraordinary"
+    },
+    {
+      "word": "thermodynamics",
+      "chinese": "热力学",
+      "example": ""
+    },
+    {
+      "word": "think tank",
+      "chinese": "智囊团",
+      "example": ""
+    },
+    {
+      "word": "transmission",
+      "chinese": "传递",
+      "example": "传输 Parents transmit some"
+    },
+    {
+      "word": "distinguished",
+      "chinese": "平庸的",
+      "example": "出色的 He is intellectually as undistinguished as it is possible to be. vaccine"
+    },
+    {
+      "word": "vaccinate",
+      "chinese": "疫苗",
+      "example": "打疫苗 Children were encouraged to discuss topical issues such as global warming and MMR vaccines, with particular reference to media"
+    },
+    {
+      "word": "invalid",
+      "chinese": "有效的",
+      "example": "有效性 无效的 Science was as valid an intellectual training as the classics."
+    },
+    {
+      "word": "vitriolic",
+      "chinese": "辛辣的",
+      "example": "The newspaper launched a vitriolic attack on the president. vulgar vulgarity"
+    },
+    {
+      "word": "粗俗的",
+      "chinese": "粗俗",
+      "example": "The film is tasteless, vulgar and badly shot."
+    }
+  ],
+  "Unit 5": [
+    {
+      "word": "accumulative",
+      "chinese": "积聚",
+      "example": "堆积物 累积而成的 These forces will accumulate and create a negative stress reaction."
+    },
+    {
+      "word": "antagonism",
+      "chinese": "敌对",
+      "example": "Excessive antagonism can lead to trade wars and then everyone loses. catastrophe catastrophic"
+    },
+    {
+      "word": "灾难",
+      "chinese": "灾难性的",
+      "example": "Sometimes, of course, life’s little crises look like gigantic catastrophes!"
+    },
+    {
+      "word": "charged up",
+      "chinese": "充满活力的，充满",
+      "example": "能量的 With the stress reduced, you are far more likely to be reinvigorated or charged up! cleansing"
+    },
+    {
+      "word": "coming down on",
+      "chinese": "袭击",
+      "example": "Everything is coming down on you all at once. deplete depletion"
+    },
+    {
+      "word": "耗尽",
+      "chinese": "消耗，耗损",
+      "example": "Stress depletes both energy and motivation. diversion divert 消遣"
+    },
+    {
+      "word": "doggedly",
+      "chinese": "顽强地",
+      "example": "The real heroes are those who doggedly and joyfully work at becoming more lively and self-actualizing on a daily basis. down time"
+    },
+    {
+      "word": "drains away",
+      "chinese": "使渐渐枯竭",
+      "example": "Procrastination drains away both time and energy and leaves you with self-doubt and self-delusion. dumb mistakes"
+    },
+    {
+      "word": "dwell on",
+      "chinese": "念念不忘",
+      "example": "Are you a person who dwells on past unpleasant experiences and incidents? endorphins 内啡肽"
+    },
+    {
+      "word": "inhale",
+      "chinese": "呼气",
+      "example": "吸气 It might even help if you count one as you exhale. fraternity"
+    },
+    {
+      "word": "fraternal",
+      "chinese": "兄弟会；博爱",
+      "example": "兄弟般的 He’s a member of the medical fraternity."
+    },
+    {
+      "word": "frustrate",
+      "chinese": "挫败",
+      "example": "挫败的 使挫败 Her words made his heart burn with frustration."
+    },
+    {
+      "word": "gigantic",
+      "chinese": "巨大的",
+      "example": "The earth may be thought of as a gigantic magnet. gnawing 折磨人的"
+    },
+    {
+      "word": "grudgingly",
+      "chinese": "怨恨，积怨",
+      "example": "不情愿的 勉强地 Are you a person who carries grudges? ignite"
+    },
+    {
+      "word": "ignition",
+      "chinese": "引起，激起；点燃，",
+      "example": "点火 点火装置；点燃 We can develop strategies to cope with stressful situations and rekindle the spark"
+    },
+    {
+      "word": "hinge on",
+      "chinese": "取决于",
+      "example": "Your personal advance hinges on efforts. hostility hostile 敌意"
+    },
+    {
+      "word": "infectious",
+      "chinese": "感染",
+      "example": "感染 易传染的 There is no vaccine against HIV infection. insidiously"
+    },
+    {
+      "word": "irritable",
+      "chinese": "易激怒",
+      "example": "易激怒的 Common signs of"
+    },
+    {
+      "word": "minimum",
+      "chinese": "使最小化",
+      "example": "最小的 最低限度 You can minimize the stress of frustration by learning when to stop something."
+    },
+    {
+      "word": "motto",
+      "chinese": "座右铭",
+      "example": "Memorize and repeat this motto: Action Today. Not tomorrow! mount 增加"
+    },
+    {
+      "word": "negative",
+      "chinese": "负面的，消极的",
+      "example": "What you need to know first is that stress is not always negative. nutrition nutritious"
+    },
+    {
+      "word": "nutrient",
+      "chinese": "营养",
+      "example": "营养丰富的 营养物质 The second thing we need to do is to engage in exercise and practice good"
+    },
+    {
+      "word": "physiology",
+      "chinese": "生理的",
+      "example": "生理学 These techniques can"
+    },
+    {
+      "word": "proactive",
+      "chinese": "有能动性的",
+      "example": "Being proactive requires plans and actions. procrastination procrastinate"
+    },
+    {
+      "word": "reinforcement",
+      "chinese": "加强，增强",
+      "example": "增强 Reinforce your sense of accomplishment, even in the face of failure. reinvigorate"
+    },
+    {
+      "word": "reinvigoration",
+      "chinese": "使振作",
+      "example": "精力旺盛的 使人恢复生气的 重新振作 What you need in times of stress is an"
+    },
+    {
+      "word": "rejuvenating",
+      "chinese": "焕发青春的",
+      "example": "使人焕发青春的 I have witnessed renewed invigoration, a refreshed view of life and classes, and a rejuvenated spirit."
+    },
+    {
+      "word": "rekindling",
+      "chinese": "重新点燃",
+      "example": "使人重新点燃激情 的 We can develop strategies to cope with stressful situations and rekindle the spark"
+    },
+    {
+      "word": "revenge",
+      "chinese": "报复",
+      "example": ""
+    },
+    {
+      "word": "self-actualization",
+      "chinese": "使人自我实现的",
+      "example": "自我实现 The real heroes are those who doggedly and joyfully work at becoming more lively and self-actualizing on a daily basis."
+    },
+    {
+      "word": "self-delusion",
+      "chinese": "自欺欺人",
+      "example": "Procrastinating does not save your time or energy; it drains away both time and energy and leaves you with self-doubt and self-delusion."
+    },
+    {
+      "word": "self-esteem",
+      "chinese": "自尊",
+      "example": "The school’s aim is to build the self-esteem of the children. sorority 姐妹会"
+    },
+    {
+      "word": "stressed out",
+      "chinese": "精疲力竭的",
+      "example": "When you get stressed out sometime, try sitting there for ten or fifteen minutes and just concentrate on your breathing. susceptibility to"
+    },
+    {
+      "word": "to",
+      "chinese": "易于",
+      "example": "易受感染的 We often recognize stress in a rapid pulse, increased blood pressure, frequent illness, unusual susceptibility to infection."
+    },
+    {
+      "word": "triumphant",
+      "chinese": "胜利",
+      "example": "得意洋洋的 There are no easy triumphs. underestimate overestimate"
+    },
+    {
+      "word": "低估",
+      "chinese": "高估",
+      "example": "Don’t underestimate the importance of exercise to self-motivation. wallow in 沉湎于"
+    },
+    {
+      "word": "wear you out",
+      "chinese": "耗尽精力",
+      "example": "Excessive worry has a direct effect on your energy level—it wears you out."
+    }
+  ],
+  "Unit 6": [
+    {
+      "word": "adherence",
+      "chinese": "遵守，坚持",
+      "example": ""
+    },
+    {
+      "word": "ambiguity",
+      "chinese": "含糊的",
+      "example": "模棱两可 The line between misrepresentation of data and good methodology is sometimes ambiguous."
+    },
+    {
+      "word": "cook",
+      "chinese": "篡改（数据）",
+      "example": "Scientists “cook” the data when they design tests or experiments in order to obtain results that will be positive. deceive"
+    },
+    {
+      "word": "deception",
+      "chinese": "欺骗",
+      "example": ""
+    },
+    {
+      "word": "deviated",
+      "chinese": "背离",
+      "example": "偏离的 Honesty is the best policy in science and deviations from this standard require a special justification."
+    },
+    {
+      "word": "discretion",
+      "chinese": "酌情处理权，判断",
+      "example": "力 If scientists are justified in using various statistical techniques"
+    },
+    {
+      "word": "elimination",
+      "chinese": "剔除，排除",
+      "example": ""
+    },
+    {
+      "word": "unethical",
+      "chinese": "道德规范",
+      "example": "道德的 不道德的 Most scientists view fabrication and falsification as serious violations of"
+    },
+    {
+      "word": "fabrication",
+      "chinese": "捏造",
+      "example": ""
+    },
+    {
+      "word": "falsification",
+      "chinese": "歪曲",
+      "example": ""
+    },
+    {
+      "word": "fudging",
+      "chinese": "含糊其辞",
+      "example": "Fudging occurs when scientists try to make results appear to be better than they really are. hypotheses (复数)"
+    },
+    {
+      "word": "hypothesize",
+      "chinese": "假说，假设",
+      "example": ""
+    },
+    {
+      "word": "integrity",
+      "chinese": "正直",
+      "example": "Any lie can damage the integrity of the research process. misrepresenting misrepresent"
+    },
+    {
+      "word": "曲解",
+      "chinese": "失实地表述",
+      "example": "The line between accurate representation and misrepresenting is often not clear cut. motive"
+    },
+    {
+      "word": "motivation",
+      "chinese": "动机",
+      "example": "动力 It is important to define dishonesty in terms of motives because motives play a key role in our assessment of human"
+    },
+    {
+      "word": "parody",
+      "chinese": "戏仿",
+      "example": "Parody is a form of dishonesty, though it might not be unethical. plea 请求"
+    },
+    {
+      "word": "promote",
+      "chinese": "促进",
+      "example": "Honesty also promotes the cooperation and trust necessary"
+    },
+    {
+      "word": "recalcitrant",
+      "chinese": "棘手的，难以解释",
+      "example": "的 Scientists sometimes have good reasons for eliminating or ignoring recalcitrant data."
+    },
+    {
+      "word": "reign",
+      "chinese": "盛行",
+      "example": "Neither the search for knowledge nor the solutions to practical problems can go forward when dishonesty reigns. satire"
+    },
+    {
+      "word": "scandal",
+      "chinese": "丑闻",
+      "example": "One might argue that parody is not unethical when it is used to expose corruption and scandal in politics and the academy."
+    },
+    {
+      "word": "scrupulously",
+      "chinese": "谨慎地",
+      "example": "Honest scientists are scrupulously careful to adhere to all known truth. spoof 戏弄"
+    },
+    {
+      "word": "spring",
+      "chinese": "出现",
+      "example": "Dishonesty and error produce similar consequences but they spring from different motives. subjectivity"
+    },
+    {
+      "word": "subjective",
+      "chinese": "主观性",
+      "example": "主观的 Many people who work in cultural studies argue for the subjectivity of knowledge, truth and reality."
+    },
+    {
+      "word": "trimming",
+      "chinese": "修剪",
+      "example": "The most common forms of misrepre- sentation are known as trimming and fudging. unbiased"
+    },
+    {
+      "word": "intelligibility",
+      "chinese": "费解的",
+      "example": "明白易懂的 可理解性 The paper contained numerous “red flags,” such as errors in reasoning and"
+    }
+  ],
+  "Unit 7": [
+    {
+      "word": "absence",
+      "chinese": "没有",
+      "example": "Many or most inventions were developed by the people driven by curiosity, in the absence of any initial demand for the product they had in mind. breakthrough"
+    },
+    {
+      "word": "atomic bomb",
+      "chinese": "原子弹",
+      "example": ""
+    },
+    {
+      "word": "brick",
+      "chinese": "砖",
+      "example": ""
+    },
+    {
+      "word": "bronze",
+      "chinese": "铜",
+      "example": ""
+    },
+    {
+      "word": "changeover",
+      "chinese": "转变，完全改变",
+      "example": "Even in the largest American cities, the changeover took 50 years. clay 黏土"
+    },
+    {
+      "word": "compatibility",
+      "chinese": "一致的，兼容的",
+      "example": "兼容性 Society adopts the solution if it is compatible with the"
+    },
+    {
+      "word": "concession",
+      "chinese": "勉强承认",
+      "example": "让步 Only after about 20 years did Edison reluctantly concede that the main use of his phonograph was to record and play music."
+    },
+    {
+      "word": "with",
+      "chinese": "满意",
+      "example": "满足于 Public contentment with horses and railroads remained high until World War I. cotton gin"
+    },
+    {
+      "word": "cotton mill",
+      "chinese": "纺织厂，纱厂",
+      "example": ""
+    },
+    {
+      "word": "cumulatively",
+      "chinese": "累积地",
+      "example": "My conclusion is that technology develops cumulatively, rather than in isolated heroic acts. debasement"
+    },
+    {
+      "word": "denigrate",
+      "chinese": "诋毁",
+      "example": "Inventors thereby have a financial incentive to denigrate or ignore previous work."
+    },
+    {
+      "word": "detraction",
+      "chinese": "有损于",
+      "example": "诽谤，贬低 The scandal will not detract from his fame. dictating machine dictation"
+    },
+    {
+      "word": "口述记录机",
+      "chinese": "口述，听写",
+      "example": "Within another few years he changed his mind and did enter business to sell phonographs— but for use as office dictating machines. entrepreneur"
+    },
+    {
+      "word": "ship",
+      "chinese": "企业家",
+      "example": "企业家精神 Other entrepreneurs created jukeboxes by arranging for a phonograph to play popular music at the drop of a coin."
+    },
+    {
+      "word": "equivalence",
+      "chinese": "与……相等",
+      "example": "等价，等值 That project succeeded in three years, at a cost of $2 billion (equivalent to over $20 billion today)."
+    },
+    {
+      "word": "explicitness",
+      "chinese": "清楚的，明确的",
+      "example": "清楚地，明确地 明确性，清晰性 In 1942, in the middle of World War II, the U.S. government set up the Manhattan Project"
+    },
+    {
+      "word": "extraction",
+      "chinese": "提取",
+      "example": "People learned to extract metals from ores. fiber 纤维"
+    },
+    {
+      "word": "fictional",
+      "chinese": "杜撰的故事",
+      "example": "虚构的 Unfortunately this is only a splendid fiction. foresee foresight"
+    },
+    {
+      "word": "预见，预知",
+      "chinese": "先见之明",
+      "example": "That makes it difficult for an inventor to foresee whether his or her awful prototype might eventually find a use and thus warrant more time and expense to develop it."
+    },
+    {
+      "word": "glide",
+      "chinese": "滑翔机",
+      "example": "滑翔，滑行 The Wright brothers’ manned powered airplane was preceded by the manned unpowered gliders of Otto Lilienthal and the unmanned"
+    },
+    {
+      "word": "inaugurate",
+      "chinese": "开启，开创",
+      "example": "All this is not to deny that Watt, Edison, the Wright brothers, and Morse made big improvements and"
+    },
+    {
+      "word": "incandescent",
+      "chinese": "白炽灯",
+      "example": "Edison’s famous “invention” of"
+    },
+    {
+      "word": "installation",
+      "chinese": "安装",
+      "example": "装置 Gottfried Daimler got around to installing  an engine on a bicycle to create the first motorcycle; he waited until 1896 to build the"
+    },
+    {
+      "word": "jukebox",
+      "chinese": "自动唱片点唱机",
+      "example": ""
+    },
+    {
+      "word": "laborious",
+      "chinese": "艰苦的",
+      "example": ""
+    },
+    {
+      "word": "limestone",
+      "chinese": "石灰石",
+      "example": ""
+    },
+    {
+      "word": "lobby",
+      "chinese": "游说",
+      "example": "Gun control advocates are lobbying hard for new laws. lurk 潜伏"
+    },
+    {
+      "word": "locomotive",
+      "chinese": "火车头；机车",
+      "example": ""
+    },
+    {
+      "word": "be objected to",
+      "chinese": "反对",
+      "example": "反对 对……表示反对"
+    },
+    {
+      "word": "ore",
+      "chinese": "矿石",
+      "example": ""
+    },
+    {
+      "word": "patent",
+      "chinese": "专利（权、品）",
+      "example": "Each year, the United States issues about 70,000 patents. phonograph 留声机"
+    },
+    {
+      "word": "pottery",
+      "chinese": "陶器",
+      "example": ""
+    },
+    {
+      "word": "precursor",
+      "chinese": "先驱者",
+      "example": "The ideal invention is one that arises without any precursors."
+    },
+    {
+      "word": "predecessor",
+      "chinese": "前辈",
+      "example": "All recognized famous inventors had capable predecessors and successors. preserve preservation"
+    },
+    {
+      "word": "prioritize",
+      "chinese": "首要任务",
+      "example": "把……视为首要 任务"
+    },
+    {
+      "word": "propel",
+      "chinese": "推进的",
+      "example": "推进器 推进 While James Watt designed his steam engine to pump water from mines, it soon was supplying"
+    },
+    {
+      "word": "proposition",
+      "chinese": "提议",
+      "example": "提议，建议 主张；命题 He published an article proposing ten uses to which his invention might be put."
+    },
+    {
+      "word": "prospective",
+      "chinese": "期望；前景，",
+      "example": "未来的，有可能 的，有希望的 Would-be inventors,"
+    },
+    {
+      "word": "prototypical",
+      "chinese": "原型",
+      "example": "典型的 Metal-wheeled chariots are the prototype of the tanks of modern warfare. pump"
+    },
+    {
+      "word": "recommendation",
+      "chinese": "使自己受欢迎",
+      "example": ""
+    },
+    {
+      "word": "reproduce",
+      "chinese": "复制；再现；繁",
+      "example": "殖 The reproduction of music was not high on Edison’s list of priorities. It is illegal to reproduce these worksheets"
+    },
+    {
+      "word": "splendid",
+      "chinese": "辉煌的，杰出的",
+      "example": ""
+    },
+    {
+      "word": "successor",
+      "chinese": "继承者",
+      "example": ""
+    },
+    {
+      "word": "supplant",
+      "chinese": "排挤掉，代替",
+      "example": "Trucks began to supplant horse-drawn wagons in industrialized countries. supplement supplementary"
+    },
+    {
+      "word": "补充",
+      "chinese": "补充的",
+      "example": "Horses had been supplying people’s land transportation needs for nearly 6,000 years, supplemented increasingly by steam-powered railroads for several decades."
+    },
+    {
+      "word": "spout",
+      "chinese": "茶壶口",
+      "example": "James Watt invented the steam engine in 1769, supposedly inspired by watching steam rise from a teakettle’s spout. transistor"
+    },
+    {
+      "word": "unanticipated",
+      "chinese": "不曾料到的",
+      "example": "Still other devices, invented to serve one purpose, eventually found most of their use for other, unanticipated purposes. vice versa"
+    },
+    {
+      "word": "warrant",
+      "chinese": "保证，担保；",
+      "example": "授权令 The prototype eventually found a use and thus warrant more time and expense to develop it. Police confirmed that they had issued a"
+    }
+  ],
+  "Unit 8": [
+    {
+      "word": "alternate",
+      "chinese": "备选方案",
+      "example": "替代的 交替地 轮流 It seems clear that is all we can do. There"
+    },
+    {
+      "word": "assume",
+      "chinese": "假定，假设",
+      "example": "Managers rarely stop and question the assumptions behind team mania. I think we can safely assume that this situation will continue."
+    },
+    {
+      "word": "compel",
+      "chinese": "令人叹服的",
+      "example": ""
+    },
+    {
+      "word": "comply with",
+      "chinese": "服从",
+      "example": "Procedures that must be followed to ensure full compliance with the law. default 默认的"
+    },
+    {
+      "word": "dire",
+      "chinese": "可怕的",
+      "example": "Social ostracism and exclusion can have dire consequences for the person(s) involved. drawback"
+    },
+    {
+      "word": "empower",
+      "chinese": "赋权",
+      "example": "He said other issues on the agenda included not only debt relief and trade, but also health, education, and women’s empowerment."
+    },
+    {
+      "word": "extensive",
+      "chinese": "扩大，延伸",
+      "example": "延伸 广泛的 Long term"
+    },
+    {
+      "word": "fluidity",
+      "chinese": "流动的",
+      "example": ""
+    },
+    {
+      "word": "foster",
+      "chinese": "培养",
+      "example": "There is some evidence that teams foster “groupthink” and compliance. gear be geared to"
+    },
+    {
+      "word": "generate",
+      "chinese": "产生，产出",
+      "example": ""
+    },
+    {
+      "word": "hierarchical",
+      "chinese": "等级制度",
+      "example": "分等级的 In a classic hierarchy we have a span-of-control that provides the boundaries for typical team sizes."
+    },
+    {
+      "word": "ideological",
+      "chinese": "思想意识",
+      "example": "意识形态的 Organizations are often wedded to a teamwork ideology. insofar"
+    },
+    {
+      "word": "在……情况下，",
+      "chinese": "在……范围内",
+      "example": "Teams provide a solid foundation for innovation, insofar that two heads, or more, are better than one head. mania"
+    },
+    {
+      "word": "optimal",
+      "chinese": "不理想的",
+      "example": "最优的 Non-optimal composition of the team results in underperformance. ostracism"
+    },
+    {
+      "word": "prioritize",
+      "chinese": "轻重缓急",
+      "example": ""
+    },
+    {
+      "word": "pull off",
+      "chinese": "做成事情",
+      "example": "They are likely to “pull off” what individuals cannot. relocate relocation"
+    },
+    {
+      "word": "synergy",
+      "chinese": "协同效应",
+      "example": "Teams create synergy and provide a solid foundation for problem solving. thrive on 靠……而发展繁荣"
+    },
+    {
+      "word": "underperforming",
+      "chinese": "工作表现不佳",
+      "example": "表现不佳 工作表现不好的 New pay systems reward productivity, quality, service and teamwork while"
+    },
+    {
+      "word": "wedded to",
+      "chinese": "固守",
+      "example": "Organizations are often wedded to a teamwork ideology."
+    }
+  ],
+  "Unit 9": [
+    {
+      "word": "信徒，拥护者",
+      "chinese": "遵守",
+      "example": ""
+    },
+    {
+      "word": "anthropology",
+      "chinese": "人类学家",
+      "example": "人类学"
+    },
+    {
+      "word": "asteroid",
+      "chinese": "小行星",
+      "example": "No one who cast his lot with the theory that a killer asteroid sent the dinosaurs into extinction who now reads the impact-crater evidence as implicating"
+    },
+    {
+      "word": "break rank with",
+      "chinese": "与……分道扬镳",
+      "example": "与……持不同立场 Physicist Marcelo Gleiser of Dartmouth breaks ranks with almost every physicist since Einstein, and with his own younger"
+    },
+    {
+      "word": "cherished",
+      "chinese": "珍爱的",
+      "example": "Scientists are expected to willingly, even eagerly, abandon cherished beliefs when new evidence undercuts them. chuck"
+    },
+    {
+      "word": "concession",
+      "chinese": "承认",
+      "example": "对……让步"
+    },
+    {
+      "word": "contention",
+      "chinese": "有争论的",
+      "example": "争论"
+    },
+    {
+      "word": "腼腆的，",
+      "chinese": "害羞的",
+      "example": "Please don’t be so coy."
+    },
+    {
+      "word": "dinosaur",
+      "chinese": "恐龙",
+      "example": ""
+    },
+    {
+      "word": "passion",
+      "chinese": "冷静的",
+      "example": "热烈的 激情 Their views are based on a dispassionate evaluation of empirical evidence."
+    },
+    {
+      "word": "disposition",
+      "chinese": "特征，倾向",
+      "example": "Men have a biological disposition to kill mates who cheat on them. empirical"
+    },
+    {
+      "word": "end on an up note",
+      "chinese": "以乐观的笔调结束",
+      "example": ""
+    },
+    {
+      "word": "enhance",
+      "chinese": "增强，提高",
+      "example": ""
+    },
+    {
+      "word": "esthetics",
+      "chinese": "审美地",
+      "example": "美学，审美 Unification may be"
+    },
+    {
+      "word": "extra dimension",
+      "chinese": "额外维度",
+      "example": ""
+    },
+    {
+      "word": "fickle",
+      "chinese": "负心的，易变的",
+      "example": "When lovers do it, we complain they’re fickle."
+    },
+    {
+      "word": "有缺陷的",
+      "chinese": "缺陷",
+      "example": "Some flawed ideas may ignite your curiosity and imagination, both of which have the ability to change the dynamics of everything. His character flaws such as stubbornness,"
+    },
+    {
+      "word": "flip-flop",
+      "chinese": "摇摆不定的人",
+      "example": "突然改变观点 When politicians change their minds, they are tarred as flip-floppers. flotsam"
+    },
+    {
+      "word": "gravity",
+      "chinese": "地心引力",
+      "example": "Gleiser has written dozens of papers proposing routes to the unification of gravity and quantum mechanics. impact-crater"
+    },
+    {
+      "word": "plaque",
+      "chinese": "斑块",
+      "example": "Some scientists rose to fame arguing that Alzheimer’s disease is caused by sticky brain plaques. promiscuous"
+    },
+    {
+      "word": "relativist",
+      "chinese": "相对主义",
+      "example": "相对性 相对的 相对主义者 An anthropologist is now uncomfortable"
+    },
+    {
+      "word": "rumination",
+      "chinese": "深思，沉思",
+      "example": "沉思 But if you are allowed to change your mind, you ruminate on both the positive and negative aspects of the choice, which"
+    },
+    {
+      "word": "seduction",
+      "chinese": "有魅力的，有诱惑",
+      "example": "力的 引诱，诱惑"
+    },
+    {
+      "word": "shipwrecked",
+      "chinese": "遭海难的",
+      "example": ""
+    },
+    {
+      "word": "stake",
+      "chinese": "利害关系",
+      "example": "But it’s fascinating how scientists with an intellectual stake in a particular side of a debate tend to see flaws in studies that undercut their dearly held views."
+    },
+    {
+      "word": "stroke",
+      "chinese": "中风",
+      "example": "Hormone replacement therapy increases the risk of heart attacks as well as stroke and breast cancer. superstring"
+    },
+    {
+      "word": "be tarred as",
+      "chinese": "玷污",
+      "example": "因……而声名狼藉 When politicians do it, they’re tarred as flip-floppers. topple"
+    },
+    {
+      "word": "undercut",
+      "chinese": "削弱",
+      "example": ""
+    },
+    {
+      "word": "undermine",
+      "chinese": "破坏，削弱……的",
+      "example": "基础 The studies that undermine that position, they say, are fatally flawed."
+    }
+  ],
+  "Unit 10": [
+    {
+      "word": "ample",
+      "chinese": "充分的",
+      "example": "NEA provided ample evidence of the decline of reading for pleasure, particularly among the young."
+    },
+    {
+      "word": "arcane",
+      "chinese": "神秘的",
+      "example": ""
+    },
+    {
+      "word": "bestow",
+      "chinese": "给予，赋予",
+      "example": "In bestowing the power of uniformity, preservation, and replication, the printing press inaugurated an era of scholarly revision of existing knowledge."
+    },
+    {
+      "word": "complacent",
+      "chinese": "自我满足感",
+      "example": "自满的，得意的 Literacy is now nearly universal in the"
+    },
+    {
+      "word": "obsessed",
+      "chinese": "追求方便的",
+      "example": "We are increasingly distractible, impatient, and convenience-obsessed. contemplation contemplate"
+    },
+    {
+      "word": "cue",
+      "chinese": "提示",
+      "example": "The “outer-directed” personality takes his cues from others and constantly reinvents himself. devotional"
+    },
+    {
+      "word": "devoted",
+      "chinese": "有关宗教信仰的",
+      "example": "忠诚，虔诚 专心的 Devotional reading was constant and aloud. endorse"
+    },
+    {
+      "word": "eviscerate",
+      "chinese": "去除精华",
+      "example": "It changed its focus from broadening the canon to eviscerating it by purging the contributions of “dead white males.” eons"
+    },
+    {
+      "word": "fad",
+      "chinese": "一时流行的狂热",
+      "example": "Digital literacy’s boosters are not unlike the people who were swept up in the multiculturalism fad of the 1980s and the 1990s."
+    },
+    {
+      "word": "feverish",
+      "chinese": "狂热的",
+      "example": "But if enthusiasm for the new digital literacy runs high, it also runs to feverish extremes."
+    },
+    {
+      "word": "flicker",
+      "chinese": "闪烁",
+      "example": ""
+    },
+    {
+      "word": "foraging",
+      "chinese": "搜集，搜寻",
+      "example": ""
+    },
+    {
+      "word": "inaugural",
+      "chinese": "揭开序幕",
+      "example": "开始的；就职演讲 The printing press inaugurated an era of scholarly revision of existing knowledge. instill"
+    },
+    {
+      "word": "irrevocably",
+      "chinese": "不可挽回地",
+      "example": "Our new communications technologies have irrevocably altered the reading culture. mediate"
+    },
+    {
+      "word": "mediation",
+      "chinese": "起中介作用",
+      "example": "调解 The screen mediates everything from our most private"
+    },
+    {
+      "word": "monastery",
+      "chinese": "修道院",
+      "example": "Far from the quiet contemplation we imagine, monasteries were actually “communities of mumblers.” navigation"
+    },
+    {
+      "word": "navigate",
+      "chinese": "航行，航海",
+      "example": "航行，驾驶 It is the busiest port of entry for popular culture and requires navigation skills different from those that helped us master"
+    },
+    {
+      "word": "outer-directed",
+      "chinese": "外向型的",
+      "example": ""
+    },
+    {
+      "word": "patron",
+      "chinese": "赞助",
+      "example": "资助人，赞助人 Regular reading is strongly correlated with civic engagement, patronage of the arts, and charity work."
+    },
+    {
+      "word": "pixel",
+      "chinese": "像素",
+      "example": "The rustle of the book’s turning page competes with the flicker of the screen’s twitching pixel. prestige"
+    },
+    {
+      "word": "prestigious",
+      "chinese": "声望",
+      "example": "有声望的 It remains an open question whether the new “reading class” will “have both power and prestige associated with an increasingly"
+    },
+    {
+      "word": "purge",
+      "chinese": "清除，排除",
+      "example": ""
+    },
+    {
+      "word": "quintessential",
+      "chinese": "典型的，精萃的",
+      "example": "The book is modernity’s quintessential technology."
+    },
+    {
+      "word": "retire",
+      "chinese": "结束，放弃",
+      "example": "What does it tell us about ourselves that we may soon retire this most remarkable, five-hundred-year-old technology? rustle"
+    },
+    {
+      "word": "self-appointed",
+      "chinese": "自封的",
+      "example": "Enthusiasts and self-appointed experts assure us that this new digital literacy represents an advance for mankind. solitary"
+    },
+    {
+      "word": "sophisticated",
+      "chinese": "成熟的",
+      "example": ""
+    },
+    {
+      "word": "susceptible",
+      "chinese": "易受影响的",
+      "example": "Their values are less flexible but also less susceptible to outside pressures. to wit 也就是说"
+    },
+    {
+      "word": "twitching",
+      "chinese": "颤动的",
+      "example": ""
+    },
+    {
+      "word": "wary",
+      "chinese": "慎重的",
+      "example": "I am wary of any arguments whatsoever that connect the pleasures of solitary reading to the public good."
+    }
+  ],
+  "Unit 11": [
+    {
+      "word": "abound",
+      "chinese": "大量存在",
+      "example": "Examples abound in the real world. almighty 万能的 We have this impression of an almighty"
+    },
+    {
+      "word": "amenable",
+      "chinese": "经得起检验的",
+      "example": "Some dual tasks do seem to be amenable to practice."
+    },
+    {
+      "word": "attentional blink",
+      "chinese": "眨眼",
+      "example": "注意瞬脱 During this time we are not able to see and recognize a second item. This limitation is known as the “attentional"
+    },
+    {
+      "word": "bottleneck",
+      "chinese": "瓶颈",
+      "example": "New studies have identified a bottleneck in our brains that some say means we are fundamentally incapable"
+    },
+    {
+      "word": "chirp",
+      "chinese": "叽喳而鸣",
+      "example": "When they hear a bird chirp, they have to say “ba.” concurrently 同时地"
+    },
+    {
+      "word": "congested",
+      "chinese": "拥堵的",
+      "example": ""
+    },
+    {
+      "word": "cortex",
+      "chinese": "大脑皮层",
+      "example": ""
+    },
+    {
+      "word": "crippling",
+      "chinese": "极其严重的",
+      "example": "We have this impression of an almighty complex brain, and yet we have very humbling and crippling limits. dearth"
+    },
+    {
+      "word": "discretion",
+      "chinese": "谨慎，灵活决定",
+      "example": "It uses discretion: sometimes it chooses to delay one task while completing another. dual"
+    },
+    {
+      "word": "dud",
+      "chinese": "无用的人",
+      "example": "If Alun hires a dud, the consequences are unlikely to be fatal. elite 精英，中坚分子"
+    },
+    {
+      "word": "elicitation",
+      "chinese": "引出",
+      "example": "启发 An electronic sound should elicit a “ko.” evolve evolution"
+    },
+    {
+      "word": "进化，发展",
+      "chinese": "演变，进化",
+      "example": "We probably never needed to do more than one thing at a time, and so we haven’t evolved to be able to."
+    },
+    {
+      "word": "executive",
+      "chinese": "完成，执行",
+      "example": "执行，实现 执行的，实施的 Some people can execute two tasks simultaneously as competently as if they"
+    },
+    {
+      "word": "flummoxed",
+      "chinese": "困惑的",
+      "example": "When Marois shows them an image and then immediately plays them a sound, they’re flummoxed. hazard"
+    },
+    {
+      "word": "identical",
+      "chinese": "相同的",
+      "example": "This capacity shortage is thought to explain our astonishing inability to detect even huge changes in the scenes that are otherwise identical."
+    },
+    {
+      "word": "juggle",
+      "chinese": "尽力应付",
+      "example": "They can juggle more activities in 5 minutes than our ancestors did in a day. index finger 食指"
+    },
+    {
+      "word": "hands-free kit",
+      "chinese": "免提设备",
+      "example": "Using a hands-free kit did not improve a driver’s response time. postpone postponement"
+    },
+    {
+      "word": "延迟",
+      "chinese": "延期，延缓，延迟",
+      "example": "If you show an image and play a sound at the same time, one task is postponed. precipitous 急剧下降"
+    },
+    {
+      "word": "prioritise",
+      "chinese": "优先考虑",
+      "example": "Dual-task interference is just the evidence of a strategy used by the brain to prioritise multiple activities. queue"
+    },
+    {
+      "word": "sobering",
+      "chinese": "发人深省的",
+      "example": "The basic facts remain sobering. skeletal-motor response 骨骼运动反应"
+    },
+    {
+      "word": "speculate",
+      "chinese": "猜测",
+      "example": "He speculates that the brain connections that they use may be somehow special."
+    },
+    {
+      "word": "stimulant",
+      "chinese": "刺激",
+      "example": "刺激，激发 刺激 刺激物，兴奋剂 A third limitation is that choosing a"
+    },
+    {
+      "word": "stuck",
+      "chinese": "被卡住的",
+      "example": "There are at least three points where we seem to get stuck. subconscious 下意识的"
+    },
+    {
+      "word": "underperformance",
+      "chinese": "表现不佳",
+      "example": "表现不佳 The people who think they are multitasking are probably just underperforming in all. upbeat"
+    },
+    {
+      "word": "visual stimulus",
+      "chinese": "视觉刺激",
+      "example": ""
+    }
+  ]
+};
+
+        // State
+        let currentUnit = 'all';
+        let currentWords = [];
+        let currentIndex = 0;
+        let flashcardMode = 'en-cn';
+        let quizMode = 'en-cn';
+        let currentQuiz = null;
+        let currentSpelling = null;
+
+        // Initialize
+        async function initApp() {
+            await initDB();
+            
+            // Populate unit select
+            const select = document.getElementById('unitSelect');
+            Object.keys(vocabularyData).forEach(unit => {
+                const option = document.createElement('option');
+                option.value = unit;
+                option.textContent = `${unit} (${vocabularyData[unit].length}词)`;
+                select.appendChild(option);
+            });
+
+            // Calculate stats
+            await updateStatsDisplay();
+
+            // Load initial words
+            loadWords('all');
+            
+            // Update storage stats in settings
+            updateStorageStats();
+        }
+
+        async function updateStatsDisplay() {
+            let total = 0;
+            Object.values(vocabularyData).forEach(words => total += words.length);
+            
+            const stats = await getProgressStats();
+            
+            document.getElementById('totalWords').textContent = total;
+            document.getElementById('learnedWords').textContent = stats.learned;
+            document.getElementById('masteredWords').textContent = stats.mastered;
+            
+            // Calculate streak
+            const today = new Date().toDateString();
+            const streak = localStorage.getItem('studyStreak') || '0';
+            document.getElementById('studyStreak').textContent = streak;
+        }
+
+        function updateStorageStats() {
+            (async () => {
+                const stats = await getProgressStats();
+                document.getElementById('storageStats').textContent = 
+                    `已保存 ${stats.total} 个单词的学习进度，其中 ${stats.learned} 已学习，${stats.mastered} 已掌握`;
+            })();
+        }
+
+        function loadWords(unit) {
+            currentUnit = unit;
+            if (unit === 'all') {
+                currentWords = [];
+                Object.values(vocabularyData).forEach(words => {
+                    words.forEach(w => currentWords.push({...w, unit: Object.keys(vocabularyData).find(k => vocabularyData[k].includes(w))}));
+                });
+            } else {
+                currentWords = vocabularyData[unit].map(w => ({...w, unit})) || [];
+            }
+            currentIndex = 0;
+            renderWordList(currentWords);
+            updateFlashcard();
+        }
+
+        function filterByUnit(unit) {
+            loadWords(unit);
+        }
+
+        function searchWords(query) {
+            if (!query) {
+                renderWordList(currentWords);
+                return;
+            }
+            query = query.toLowerCase();
+            const filtered = currentWords.filter(w => 
+                (w.word && w.word.toLowerCase().includes(query)) ||
+                (w.chinese && w.chinese.includes(query)) ||
+                (w.example && w.example.toLowerCase().includes(query))
+            );
+            renderWordList(filtered);
+        }
+
+        function renderWordList(words) {
+            const container = document.getElementById('wordList');
+            container.innerHTML = '';
+            words.forEach((word, i) => {
+                const item = document.createElement('div');
+                item.className = 'word-item';
+                
+                (async () => {
+                    const progress = await getProgress(word.word);
+                    const isLearned = progress?.learned;
+                    const isMastered = progress?.mastered;
+                    let status = '';
+                    if (isMastered) status = ' ✅ 已掌握';
+                    else if (isLearned) status = ' 📖 已学习';
+                    
+                    item.innerHTML = `
+                        <div class="word-text">${word.word}${status}</div>
+                        <div class="word-meaning">${word.chinese || ''}</div>
+                        ${word.example ? `<div class="word-example">${word.example}</div>` : ''}
+                    `;
+                    item.onclick = () => {
+                        currentIndex = i;
+                        switchTab('flashcard');
+                    };
+                    container.appendChild(item);
+                })();
+            });
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tab + '-panel').classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tab === 'flashcard') updateFlashcard();
+            if (tab === 'quiz') initQuiz();
+            if (tab === 'spelling') initSpelling();
+            if (tab === 'progress') renderProgress();
+            if (tab === 'settings') updateStorageStats();
+        }
+
+        // Flashcard functions
+        function updateFlashcard() {
+            if (currentWords.length === 0) return;
+            const word = currentWords[currentIndex];
+            const card = document.getElementById('flashcard');
+            card.classList.remove('flipped');
+            
+            if (flashcardMode === 'en-cn') {
+                document.getElementById('fcWord').textContent = word.word || '';
+                document.getElementById('fcPhonetic').textContent = word.phonetic || '';
+                document.getElementById('fcMeaning').textContent = word.chinese || '';
+                document.getElementById('fcExample').textContent = word.example || '';
+            } else {
+                document.getElementById('fcWord').textContent = word.chinese || '';
+                document.getElementById('fcPhonetic').textContent = '';
+                document.getElementById('fcMeaning').textContent = word.word || '';
+                document.getElementById('fcExample').textContent = word.example || '';
+            }
+            
+            document.getElementById('fcProgress').textContent = `${currentIndex + 1} / ${currentWords.length}`;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function setFlashcardMode(mode) {
+            flashcardMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            updateFlashcard();
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % currentWords.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + currentWords.length) % currentWords.length;
+            updateFlashcard();
+        }
+
+        function markCard(difficulty) {
+            const word = currentWords[currentIndex];
+            
+            (async () => {
+                if (difficulty === 'easy') {
+                    await saveProgress(word.word, { learned: true, mastered: true, difficult: false });
+                } else {
+                    await saveProgress(word.word, { learned: true, mastered: false, difficult: true });
+                }
+                updateStatsDisplay();
+                nextCard();
+            })();
+        }
+
+        // Quiz functions
+        function setQuizMode(mode) {
+            quizMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            initQuiz();
+        }
+
+        function initQuiz() {
+            if (currentWords.length === 0) return;
+            
+            // Pick random word
+            const correctIndex = Math.floor(Math.random() * currentWords.length);
+            const correct = currentWords[correctIndex];
+            
+            // Generate options
+            let options = [correct];
+            const shuffled = [...currentWords].sort(() => Math.random() - 0.5);
+            for (let w of shuffled) {
+                if (options.length >= 4) break;
+                if (w.word !== correct.word) options.push(w);
+            }
+            options = options.sort(() => Math.random() - 0.5);
+            
+            currentQuiz = { correct, options, answered: false };
+            
+            // Display
+            const progress = document.getElementById('quizProgress');
+            const question = document.getElementById('quizQuestion');
+            const optionsDiv = document.getElementById('quizOptions');
+            const result = document.getElementById('quizResult');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            progress.textContent = `题目 1 / 10`;
+            result.innerHTML = '';
+            nextBtn.style.display = 'none';
+            optionsDiv.innerHTML = '';
+            
+            if (quizMode === 'en-cn') {
+                question.textContent = correct.word;
+                options.forEach(opt => {
+                    const btn = document.createElement('div');
+                    btn.className = 'quiz-option';
+                    btn.textContent = opt.chinese;
+                    btn.onclick = () => answerQuiz(btn, opt.word === correct.word);
+                    optionsDiv.appendChild(btn);
+                });
+            } else if (quizMode === 'cn-en') {
+                question.textContent = correct.chinese;
+                options.forEach(opt => {
+                    const btn = document.createElement('div');
+                    btn.className = 'quiz-option';
+                    btn.textContent = opt.word;
+                    btn.onclick = () => answerQuiz(btn, opt.word === correct.word);
+                    optionsDiv.appendChild(btn);
+                });
+            } else {
+                // Sentence mode
+                question.innerHTML = `<div style="font-size:0.7em;">${correct.example.replace(correct.word, '_____')}</div>`;
+                options.forEach(opt => {
+                    const btn = document.createElement('div');
+                    btn.className = 'quiz-option';
+                    btn.textContent = opt.word;
+                    btn.onclick = () => answerQuiz(btn, opt.word === correct.word);
+                    optionsDiv.appendChild(btn);
+                });
+            }
+        }
+
+        function answerQuiz(element, isCorrect) {
+            if (currentQuiz.answered) return;
+            currentQuiz.answered = true;
+            
+            // Mark all options
+            document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+                if (currentQuiz.options[i].word === currentQuiz.correct.word) {
+                    opt.classList.add('correct');
+                } else if (opt === element && !isCorrect) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            const result = document.getElementById('quizResult');
+            if (isCorrect) {
+                result.innerHTML = '<div class="result-message success">✅ 正确！</div>';
+                (async () => {
+                    await saveProgress(currentQuiz.correct.word, { learned: true, mastered: false, difficult: false });
+                    updateStatsDisplay();
+                })();
+            } else {
+                result.innerHTML = `<div class="result-message error">❌ 错误！正确答案是: ${currentQuiz.correct.word}</div>`;
+            }
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            initQuiz();
+        }
+
+        // Spelling functions
+        function initSpelling() {
+            if (currentWords.length === 0) return;
+            const index = Math.floor(Math.random() * currentWords.length);
+            currentSpelling = currentWords[index];
+            
+            document.getElementById('spellingHint').textContent = '请输入这个单词';
+            document.getElementById('spellingMeaning').textContent = currentSpelling.chinese;
+            document.getElementById('spellingInput').value = '';
+            document.getElementById('spellingInput').className = 'spelling-input';
+            document.getElementById('spellingResult').innerHTML = '';
+            document.getElementById('spellingInput').focus();
+        }
+
+        function checkSpelling() {
+            const input = document.getElementById('spellingInput');
+            const result = document.getElementById('spellingResult');
+            const guess = input.value.trim().toLowerCase();
+            const correct = currentSpelling.word.toLowerCase();
+            
+            if (guess === correct) {
+                input.className = 'spelling-input correct';
+                result.innerHTML = '<div class="result-message success">✅ 拼写正确！</div>';
+                (async () => {
+                    await saveProgress(currentSpelling.word, { learned: true, mastered: false, difficult: false });
+                    updateStatsDisplay();
+                    setTimeout(nextSpelling, 1500);
+                })();
+            } else {
+                input.className = 'spelling-input wrong';
+                result.innerHTML = `<div class="result-message error">❌ 错误！正确拼写: ${currentSpelling.word}</div>`;
+            }
+        }
+
+        function showHint() {
+            const input = document.getElementById('spellingInput');
+            input.value = currentSpelling.word.substring(0, Math.ceil(currentSpelling.word.length / 2));
+            input.focus();
+        }
+
+        function nextSpelling() {
+            initSpelling();
+        }
+
+        // Progress functions
+        async function renderProgress() {
+            const container = document.getElementById('progressStats');
+            container.innerHTML = '';
+            
+            // Overall progress
+            let total = 0;
+            Object.values(vocabularyData).forEach(words => total += words.length);
+            const stats = await getProgressStats();
+            const learned = stats.learned;
+            const mastered = stats.mastered;
+            
+            container.innerHTML += `
+                <div class="progress-card">
+                    <h3>📊 总体进度</h3>
+                    <div>已学习: ${learned} / ${total} (${(learned/total*100).toFixed(1)}%)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: ${learned/total*100}%"></div></div>
+                    <div style="margin-top:10px;">已掌握: ${mastered} / ${total} (${(mastered/total*100).toFixed(1)}%)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: ${mastered/total*100}%; background: #28a745;"></div></div>
+                </div>
+            `;
+            
+            // Unit progress
+            Object.keys(vocabularyData).forEach(unit => {
+                const words = vocabularyData[unit];
+                let unitLearned = 0;
+                let unitMastered = 0;
+                
+                words.forEach(async (w) => {
+                    const progress = await getProgress(w.word);
+                    if (progress?.learned) unitLearned++;
+                    if (progress?.mastered) unitMastered++;
+                });
+                
+                setTimeout(() => {
+                    container.innerHTML += `
+                        <div class="progress-card">
+                            <h3>${unit}</h3>
+                            <div>已学习: ${unitLearned} / ${words.length}</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: ${unitLearned/words.length*100}%"></div></div>
+                            <div style="margin-top:10px;">已掌握: ${unitMastered} / ${words.length}</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: ${unitMastered/words.length*100}%; background: #28a745;"></div></div>
+                        </div>
+                    `;
+                }, 100);
+            });
+            
+            // Difficult words
+            const allProgress = await getAllProgress();
+            const difficultWords = allProgress.filter(p => p.difficult).map(p => p.word);
+            if (difficultWords.length > 0) {
+                container.innerHTML += `
+                    <div class="progress-card">
+                        <h3>⚠️ 困难单词 (${difficultWords.length}个)</h3>
+                        <div style="color: #dc3545;">${difficultWords.join(', ')}</div>
+                        <button class="btn" style="margin-top:15px;" onclick="loadWords('all'); switchTab('flashcard');">去复习</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Record study
+        function recordStudy() {
+            const today = new Date().toDateString();
+            const lastStudy = localStorage.getItem('lastStudyDate');
+            let streak = parseInt(localStorage.getItem('studyStreak') || '0');
+            
+            if (lastStudy !== today) {
+                if (lastStudy === new Date(Date.now() - 86400000).toDateString()) {
+                    streak++;
+                } else {
+                    streak = 1;
+                }
+                localStorage.setItem('lastStudyDate', today);
+                localStorage.setItem('studyStreak', streak.toString());
+            }
+        }
+
+        // ==========================================
+        // App Bootstrap
+        // ==========================================
+        
+        (async function bootstrap() {
+            const isAuthenticated = await checkAuth();
+            if (isAuthenticated) {
+                showMainApp();
+            }
+            // If not authenticated, show login screen (already visible by default)
+        })();
+        
+        // Record today's study on any interaction
+        document.addEventListener('click', () => {
+            recordStudy();
+            updateStatsDisplay();
+        }, {once: true});
+    </script>
+</body>
+</html>

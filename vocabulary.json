@@ -1,0 +1,2084 @@
+{
+  "Unit 1": [
+    {
+      "word": "acutely",
+      "chinese": "严重的，激烈的",
+      "example": "剧烈地，尖锐地 There was an acute shortage of scientists."
+    },
+    {
+      "word": "astronautics",
+      "chinese": "天文学",
+      "example": "天文学家 天文学的 宇航的，航天的 宇航学"
+    },
+    {
+      "word": "avidity",
+      "chinese": "渴望地",
+      "example": "热望 I pursued electronics avidly. bias be biased against"
+    },
+    {
+      "word": "偏向于；偏见",
+      "chinese": "对……有偏见的",
+      "example": "My early education biased me for sciences over arts. botany botanic"
+    },
+    {
+      "word": "植物学",
+      "chinese": "植物的，植物学的",
+      "example": "By age ten, I had a strong interest in astronomy, botany, and electronics. calling 职业"
+    },
+    {
+      "word": "challenging",
+      "chinese": "挑战",
+      "example": "有挑战性的 It simultaneously challenges one intellectually and physically. chemicals"
+    },
+    {
+      "word": "chemistry",
+      "chinese": "化学元素",
+      "example": "化学家 化学 I mixed chemicals in our third floor bathroom and wondered just how it"
+    },
+    {
+      "word": "chore",
+      "chinese": "杂务",
+      "example": "I hope there was a better way to deal with the chore of writing and reading research proposals. congregate"
+    },
+    {
+      "word": "congregation",
+      "chinese": "聚集",
+      "example": "集会 Volcanoes tend to congregate in the South Pacific. consistency"
+    },
+    {
+      "word": "consistent",
+      "chinese": "连贯性，一致性",
+      "example": "一致的 I wanted to be a mathematician for the sake of its consistency. convert"
+    },
+    {
+      "word": "cultivation",
+      "chinese": "培养，陶冶",
+      "example": "有修养的人 教养，培养 This country has many outstanding scientists whose interests in science"
+    },
+    {
+      "word": "declination",
+      "chinese": "衰退；减少",
+      "example": "倾斜，偏差 Sadly, our public"
+    },
+    {
+      "word": "dedication",
+      "chinese": "有奉献精神的",
+      "example": "奉献 奉献（精神） Talented and"
+    },
+    {
+      "word": "definitely",
+      "chinese": "明确地，肯定地",
+      "example": "I definitely did not want to do any of the things that I saw most people doing in Hattiesburg. destiny"
+    },
+    {
+      "word": "devise",
+      "chinese": "设计",
+      "example": "The challenge of research lies in devising the questions"
+    },
+    {
+      "word": "drastic",
+      "chinese": "迅猛地",
+      "example": "激烈的，猛烈的 The cost of computers is drastically reduced. electrical appliances"
+    },
+    {
+      "word": "elegantly",
+      "chinese": "典雅，高雅",
+      "example": "典雅的，高雅的 高雅地，优美地 The animals satisfied a sense of wonder by their beauty and elegance."
+    },
+    {
+      "word": "endeavor",
+      "chinese": "努力，尝试",
+      "example": "We must often rely on the experience of others to get our start in a new endeavor. enroll"
+    },
+    {
+      "word": "enrollment",
+      "chinese": "注册；招生",
+      "example": "招生人数，在校学生 数 I was enrolled in the computer science option in MIT’s electrical"
+    },
+    {
+      "word": "be exposed to",
+      "chinese": "接触",
+      "example": "暴露 接触到，暴露于 After exposure to some psychology, I found myself asking questions about"
+    },
+    {
+      "word": "fractal geometry",
+      "chinese": "分形几何",
+      "example": "Fractal geometry celebrates the"
+    },
+    {
+      "word": "giant panda",
+      "chinese": "大熊猫",
+      "example": ""
+    },
+    {
+      "word": "gorilla",
+      "chinese": "大猩猩",
+      "example": ""
+    },
+    {
+      "word": "idealist",
+      "chinese": "理想主义的",
+      "example": "理想主义 理想主义者 Science would be a romantic and idealistic adventure."
+    },
+    {
+      "word": "inextricably",
+      "chinese": "无法摆脱地，难分难",
+      "example": "解地 It shows that poverty and crime are inextricably intertwined. ingenuity"
+    },
+    {
+      "word": "intertwine",
+      "chinese": "交织",
+      "example": "It seems today that"
+    },
+    {
+      "word": "irresistible",
+      "chinese": "不可抵抗的",
+      "example": "I became aware of the revolution in basic physics, and this became an irresistible attraction. landscape"
+    },
+    {
+      "word": "lime",
+      "chinese": "石灰",
+      "example": "At the dinner table he would do simple demonstrations like adding lime to milk and we would watch it separate."
+    },
+    {
+      "word": "linear equations",
+      "chinese": "线性方程",
+      "example": ""
+    },
+    {
+      "word": "livelihood",
+      "chinese": "生计",
+      "example": "Geology has the broadest reach and is more fun to do than any other professional means of livelihood I know of."
+    },
+    {
+      "word": "变成现实",
+      "chinese": "唯物主义，唯物论",
+      "example": "唯物论的；追求物质 利益的 It is those moments when experiments work well or ideas materialize that"
+    },
+    {
+      "word": "miscellaneous",
+      "chinese": "杂集",
+      "example": "各色各样的 I reserved my passion to a mess of ill-fitting miscellanea. muster"
+    },
+    {
+      "word": "nurture",
+      "chinese": "培养",
+      "example": "Talented and dedicated teachers aroused my interest in science and math, and nurtured my then undiscovered talents. oceanography"
+    },
+    {
+      "word": "oceanographer",
+      "chinese": "海洋学",
+      "example": "海洋学家"
+    },
+    {
+      "word": "paradise",
+      "chinese": "天堂",
+      "example": ""
+    },
+    {
+      "word": "penicillin",
+      "chinese": "青霉素",
+      "example": "Scientists were heroes—they had split the atom and discovered penicillin. planet 行星"
+    },
+    {
+      "word": "potential",
+      "chinese": "潜力",
+      "example": "有潜力的，潜在的 We believe in your creative potential. By this stage you should have identified potential users of your product."
+    },
+    {
+      "word": "quantum mechanics",
+      "chinese": "量子力学",
+      "example": ""
+    },
+    {
+      "word": "realm",
+      "chinese": "王国，领域",
+      "example": "They enabled me to become an explorer both in the intellectual and physical realms. rebellious"
+    },
+    {
+      "word": "rebellion",
+      "chinese": "叛逆的",
+      "example": "反叛者；反叛 叛乱，反抗 In my heart I am rebellious. The rebels have escaped in the confusion."
+    },
+    {
+      "word": "role model",
+      "chinese": "榜样",
+      "example": "I became a scientist to be a role model and teacher of science for Black and other minority youth. saxophonist"
+    },
+    {
+      "word": "simultaneously",
+      "chinese": "同时地",
+      "example": "Some people can handle two tasks simultaneously as competently as if they were doing them one after the other."
+    },
+    {
+      "word": "species",
+      "chinese": "物种",
+      "example": "I help fight for the future of all species. spectacular 惊人的，壮观的"
+    },
+    {
+      "word": "tinker with",
+      "chinese": "鼓捣者",
+      "example": "鼓捣 I like to tinker with computers. transferee transfer"
+    },
+    {
+      "word": "转行者，转专业者",
+      "chinese": "转移，转学",
+      "example": "I warmly recommend it as an activity rich in interesting problems for transferees from other fields of science. tropical"
+    },
+    {
+      "word": "turbulence",
+      "chinese": "狂暴的",
+      "example": "狂暴，动荡 The need for defense drew me from work on pure science into the turbulent activities of unexpected"
+    },
+    {
+      "word": "tyrannical",
+      "chinese": "专横",
+      "example": "暴君 残暴的 Tyranny had"
+    },
+    {
+      "word": "invalid",
+      "chinese": "有效性，效度",
+      "example": "有效的 无效的 Applications are not only the main reason why the community supports"
+    },
+    {
+      "word": "volcanism",
+      "chinese": "火山",
+      "example": "火山的 火山活动 Volcanism, lightning,"
+    },
+    {
+      "word": "wilderness",
+      "chinese": "荒野",
+      "example": "I became a field biologist out of love for animals and a preference for a quiet life in the wilderness."
+    }
+  ],
+  "Unit 2": [
+    {
+      "word": "albeit",
+      "chinese": "虽然",
+      "example": "No child is too young to play and therefore to engage in engineering, albeit of a primitive kind. He accepted the job, albeit reluctantly."
+    },
+    {
+      "word": "amplification",
+      "chinese": "放大",
+      "example": "They want to amplify and broadcast their voice. appreciate 鉴赏；感激"
+    },
+    {
+      "word": "arbitration",
+      "chinese": "任意地",
+      "example": "任意的 任意性 It is possible to solve the puzzle by arbitrarily choosing a piece and then"
+    },
+    {
+      "word": "atom",
+      "chinese": "原子",
+      "example": "They studied long and hard to master the knowledge of atoms and molecules, stresses and strains, heat and power, currents and voltages, bits and bytes."
+    },
+    {
+      "word": "bits and bytes",
+      "chinese": "比特与字节",
+      "example": ""
+    },
+    {
+      "word": "blocks",
+      "chinese": "积木",
+      "example": "They want to stack blocks and cans and boxes. calculation calculate"
+    },
+    {
+      "word": "capacity",
+      "chinese": "容量",
+      "example": "What kind of bridge or tunnel might be best for a given crossing depends on many factors, including river bottom conditions, shipping requirements and traffic capacity."
+    },
+    {
+      "word": "castle",
+      "chinese": "城堡",
+      "example": "I compare engineering design to making sand castles or lacing up shoes or eating cookies or solving jigsaw puzzles. chaotic"
+    },
+    {
+      "word": "chaos",
+      "chinese": "混乱的",
+      "example": "混乱 The situation of the city is still chaotic. By simplifying your life in this way, you reduce the stress and chaos in your life."
+    },
+    {
+      "word": "competitiveness",
+      "chinese": "有竞争性的",
+      "example": "竞争"
+    },
+    {
+      "word": "comprehension",
+      "chinese": "可以理解的",
+      "example": "理解 理解力 The excitement of engineering is immediately apparent and fully comprehendible."
+    },
+    {
+      "word": "concrete",
+      "chinese": "混凝土",
+      "example": ""
+    },
+    {
+      "word": "cookies",
+      "chinese": "曲奇饼干",
+      "example": ""
+    },
+    {
+      "word": "constrain",
+      "chinese": "限制",
+      "example": "约束 The different ways in which a bridge alone could be designed and constructed are virtually"
+    },
+    {
+      "word": "convention",
+      "chinese": "传统的",
+      "example": "传统 The conventional wisdom"
+    },
+    {
+      "word": "current",
+      "chinese": "电流",
+      "example": ""
+    },
+    {
+      "word": "curricula",
+      "chinese": "课程",
+      "example": ""
+    },
+    {
+      "word": "do a disservice",
+      "chinese": "损害",
+      "example": "帮倒忙 We would do our children a disservice if we control their playful activities. diversity"
+    },
+    {
+      "word": "diverse",
+      "chinese": "多样性",
+      "example": "多样的 Much has been said and written about the declining numbers of and disappointing lack of diversity among college students"
+    },
+    {
+      "word": "element",
+      "chinese": "基本的",
+      "example": "元素"
+    },
+    {
+      "word": "embed",
+      "chinese": "嵌入，深入",
+      "example": "The idea of playfulness is embedded in engineering through the"
+    },
+    {
+      "word": "be engaged in",
+      "chinese": "从事",
+      "example": "从事于，忙于 No child is too young to play and therefore to engage in engineering. All the students are actively engaged in"
+    },
+    {
+      "word": "equation",
+      "chinese": "等于",
+      "example": "方程式 Engineers themselves are understandably reluctant to equate their professional activity with mere child’s play."
+    },
+    {
+      "word": "be essential to",
+      "chinese": "本质，精华",
+      "example": "本质的 至关重要的 Children do experience the essence of engineering in their earliest activities."
+    },
+    {
+      "word": "fierce",
+      "chinese": "凶猛地",
+      "example": "凶猛的 Competition between companies is fierce. fundamental 根本的"
+    },
+    {
+      "word": "humanize",
+      "chinese": "使人性化",
+      "example": "I compare engineering design to making sand castles or solving jigsaw puzzles not to trivialize it but to humanize it. imaginary"
+    },
+    {
+      "word": "unimaginative",
+      "chinese": "虚构的",
+      "example": "富有想象力的 想象力 无想象力的"
+    },
+    {
+      "word": "implementation",
+      "chinese": "器械，工具",
+      "example": "实施 They must agree on which implements to allow. They have decided to implement the plan."
+    },
+    {
+      "word": "explicit",
+      "chinese": "暗含的",
+      "example": "明确的 One of the implicit challenges is to finish the puzzle as efficiently as possible. insufficient"
+    },
+    {
+      "word": "sufficient",
+      "chinese": "不充分的",
+      "example": "充分的 Many students have insufficient mathematics and science backgrounds to gain entrance to engineering school."
+    },
+    {
+      "word": "integration",
+      "chinese": "使一体化",
+      "example": "一体化，整合 The ideas of engineering should be integrated into the curricula not only of high schools but also of middle and primary"
+    },
+    {
+      "word": "jigsaw puzzle",
+      "chinese": "拼图游戏",
+      "example": ""
+    },
+    {
+      "word": "launch",
+      "chinese": "使下水，发射，发",
+      "example": "起 The rocket was successfully launched yesterday. locomotives"
+    },
+    {
+      "word": "maintain",
+      "chinese": "保持",
+      "example": "Grown-up engineering, which is as old as civilization, maintains the youth, vigor and imagination of a child. majestic"
+    },
+    {
+      "word": "manipulation",
+      "chinese": "操控，操纵",
+      "example": "操控，处理 They manipulate equations, not blocks. microbe 微生物"
+    },
+    {
+      "word": "modeling",
+      "chinese": "建模",
+      "example": ""
+    },
+    {
+      "word": "molecule",
+      "chinese": "分子",
+      "example": ""
+    },
+    {
+      "word": "oversee",
+      "chinese": "监管",
+      "example": "A team leader is appointed to oversee the project. paucity 缺乏"
+    },
+    {
+      "word": "pervasive",
+      "chinese": "遍及",
+      "example": "普遍的，渗透的 Design pervades the lives of children and adults alike; virtually nothing that we do goes untouched by it."
+    },
+    {
+      "word": "prerequisite",
+      "chinese": "必要条件，先决",
+      "example": "条件 After all, even preschool children have the prerequisites in their play for appreciating exactly what engineering is: design."
+    },
+    {
+      "word": "primitive",
+      "chinese": "原始的，简单的",
+      "example": "No child is too young to play and to engage in engineering, albeit of a primitive kind. recreational recreation"
+    },
+    {
+      "word": "消遣的",
+      "chinese": "消遣，娱乐",
+      "example": "Only an agreed-upon set of rules is likely to produce a recreational activity that is not chaotic. reliability"
+    },
+    {
+      "word": "reliable",
+      "chinese": "可靠性",
+      "example": "可靠的 They design and build real towers and bridges that test the limits of reliability and safety."
+    },
+    {
+      "word": "reluctantly",
+      "chinese": "不情愿的",
+      "example": "不情愿 不情愿地 Engineers themselves are understandably reluctant to equate their professional"
+    },
+    {
+      "word": "retain",
+      "chinese": "保留",
+      "example": "Many engineers retain a certain childlike fascination with the elemental structure of the world and with what can be done with timber and concrete and steel—or with"
+    },
+    {
+      "word": "strain",
+      "chinese": "压力，拉力",
+      "example": ""
+    },
+    {
+      "word": "stress",
+      "chinese": "压力",
+      "example": ""
+    },
+    {
+      "word": "tedious",
+      "chinese": "枯燥的",
+      "example": "I know of no one who works jigsaw puzzles in this tedious and unimaginative way. timber"
+    },
+    {
+      "word": "transpiration",
+      "chinese": "发生",
+      "example": "蒸发 More often than not ，these arguments transpire due to our choice of words rather than our points of view."
+    },
+    {
+      "word": "trivial",
+      "chinese": "轻视",
+      "example": "琐碎的 I compare engineering design to making sand castles or lacing up shoes or eating cookies or solving jigsaw puzzles not to"
+    },
+    {
+      "word": "tunnel",
+      "chinese": "隧道",
+      "example": ""
+    },
+    {
+      "word": "ubiquity",
+      "chinese": "无所不在的",
+      "example": "普遍存在 Indeed, design is ubiquitous throughout their school day, even in their before-and after-school activities."
+    },
+    {
+      "word": "viability",
+      "chinese": "可行的",
+      "example": "可行性 Everyone must agree that the project is viable—that is, the project is worth doing, and the time and cost estimates are reliable."
+    },
+    {
+      "word": "voltage",
+      "chinese": "电压",
+      "example": ""
+    }
+  ],
+  "Unit 3": [
+    {
+      "word": "acknowledgement",
+      "chinese": "承认",
+      "example": "承认；致谢 The sixth and"
+    },
+    {
+      "word": "analogy",
+      "chinese": "类似；类比",
+      "example": "This enables them to grasp analogies between current problems they face and established ones that may suggest new solutions. analysis"
+    },
+    {
+      "word": "analyst",
+      "chinese": "分析",
+      "example": "分析的 分析师 It is rarely possible for scientists to do a cost-benefit analysis of what projects to"
+    },
+    {
+      "word": "anomalous",
+      "chinese": "异常的",
+      "example": "When anomalous experimental results arise, it is important for investigators to take them seriously and not brush them aside. ascribe to"
+    },
+    {
+      "word": "avoidance",
+      "chinese": "避免",
+      "example": "Interest, excitement, and the avoidance of boredom provide motivation to work hard. breakthrough 突破"
+    },
+    {
+      "word": "cognition",
+      "chinese": "认知的",
+      "example": "认知 The first three classes all involve cognitive habits, that is, ones tied to basic thinking processes of problem solving and learning."
+    },
+    {
+      "word": "collaborator",
+      "chinese": "协作的",
+      "example": "合作 合作者，协作者 Most scientific research today is collaborative, so that having smart collaborators organized"
+    },
+    {
+      "word": "compile",
+      "chinese": "编纂, 编制",
+      "example": "I compiled a list of habits recommended by the distinguished group"
+    },
+    {
+      "word": "disconfirmation",
+      "chinese": "证实, 证明",
+      "example": ""
+    },
+    {
+      "word": "证明（假设等）",
+      "chinese": "不成立",
+      "example": "The injunction to “confirm early, disconfirm late” goes against the methodological advice of Karl Popper that scientists should set out to refute their own ideas."
+    },
+    {
+      "word": "crucial",
+      "chinese": "至关重要的",
+      "example": "Improved consumer confidence is crucial to an economic recovery. detect detection"
+    },
+    {
+      "word": "distinguish",
+      "chinese": "出类拔萃的",
+      "example": "区分 He quit his job at Cornell, ending a distinguished academic career. Some people find it difficult to distinguish"
+    },
+    {
+      "word": "distraction",
+      "chinese": "使（人）分心",
+      "example": "干扰，分心 Don’t distract me while I’m driving!"
+    },
+    {
+      "word": "empirical",
+      "chinese": "实证的",
+      "example": "It would take an enormous amount of empirical research to establish that the above habits really are ones that lead to scientific success."
+    },
+    {
+      "word": "exemplification",
+      "chinese": "举例说明",
+      "example": "例证 One would have to produce a substantial data base of scientists, ordinary as well as illustrious, with records of the extent to which"
+    },
+    {
+      "word": "facilities",
+      "chinese": "促进，有助于",
+      "example": "设施 Visual representations may facilitate analogical and other kinds of inference. formulate"
+    },
+    {
+      "word": "formulation",
+      "chinese": "策划，构想",
+      "example": ""
+    },
+    {
+      "word": "foster",
+      "chinese": "培养",
+      "example": "Working with others can foster a scientific career. homogeneous 同种类的，同性"
+    },
+    {
+      "word": "hypothetical",
+      "chinese": "假说，假设",
+      "example": ""
+    },
+    {
+      "word": "illustrious",
+      "chinese": "著名的，杰出的",
+      "example": "They are the most illustrious scientists of the century. inherently 内在地，固有地"
+    },
+    {
+      "word": "injunction",
+      "chinese": "训诫，劝告",
+      "example": "The injunction goes against the metho- dological advice of Karl Popper. instrument 器械，器具"
+    },
+    {
+      "word": "intensity",
+      "chinese": "强烈地",
+      "example": "强烈的 增强 强度 Successful scientists possess a set of"
+    },
+    {
+      "word": "interactive",
+      "chinese": "互动性",
+      "example": "互动 互动的 Science is not just a psychological and sociological process, but also involves"
+    },
+    {
+      "word": "legion",
+      "chinese": "众多，大量",
+      "example": "Case studies rarely address the question of what made these"
+    },
+    {
+      "word": "manipulative",
+      "chinese": "操纵",
+      "example": "操纵 操纵的 Scientific explanations and technological breakthroughs often involve the discovery"
+    },
+    {
+      "word": "mechanism",
+      "chinese": "机制",
+      "example": "The Army has set up mechanisms to help jobless ex-soldiers get work. When a person is ill, the body’s natural defense mechanisms come into operation."
+    },
+    {
+      "word": "mentor",
+      "chinese": "导师，指导者",
+      "example": "She has been invited to assume the role of mentor. methodological methodology"
+    },
+    {
+      "word": "方法论的",
+      "chinese": "方法论",
+      "example": "There are a few methodological issues we need to discuss. motivated motivate"
+    },
+    {
+      "word": "motive",
+      "chinese": "有积极性的",
+      "example": "激励 动力 动机 Fun and exciting projects can keep scientists"
+    },
+    {
+      "word": "novelty",
+      "chinese": "新奇的，新颖的",
+      "example": "新颖 Creativity in science and technology usually involves putting together ideas in novel combinations."
+    },
+    {
+      "word": "persistent",
+      "chinese": "坚持不懈，执着",
+      "example": "坚持不懈的 Scientists have a third class of habits involving persistence. peripheral"
+    },
+    {
+      "word": "premature",
+      "chinese": "过早地",
+      "example": "成熟的 不成熟的 早熟的 It allows a research project to develop without"
+    },
+    {
+      "word": "property",
+      "chinese": "特性",
+      "example": "A radio signal has both electrical and magnetic properties. provoke provocative"
+    },
+    {
+      "word": "激起，挑起",
+      "chinese": "挑衅的",
+      "example": "Taking risks to do non-standard research can provoke fear of failure. pursue pursuit"
+    },
+    {
+      "word": "追求",
+      "chinese": "追求（的事业）",
+      "example": "She plans to pursue a career in science."
+    },
+    {
+      "word": "refute",
+      "chinese": "驳倒",
+      "example": "Scientists should set out to refute their own ideas. representation represent"
+    },
+    {
+      "word": "表现形式",
+      "chinese": "代表；表现",
+      "example": "Visual representations may facilitate"
+    },
+    {
+      "word": "routine",
+      "chinese": "常规，例行公事",
+      "example": "The players had to change their daily routine and lifestyle. setbacks 挫折"
+    },
+    {
+      "word": "skeptic",
+      "chinese": "怀疑的",
+      "example": "怀疑论者，怀疑 者 Others are skeptical of that interpretation. strategy"
+    },
+    {
+      "word": "strategic",
+      "chinese": "战略, 策略",
+      "example": "战略的 Seeking novel mechanisms is often a good strategy. substantial"
+    },
+    {
+      "word": "substance",
+      "chinese": "大量的",
+      "example": "内容 The document requires substantial changes. systematically 有系统地"
+    },
+    {
+      "word": "trite",
+      "chinese": "老生常谈的",
+      "example": "I was skeptical that they would come up with anything less trite than work hard and be smart. workshop"
+    }
+  ],
+  "Unit 4": [
+    {
+      "word": "abstraction",
+      "chinese": "抽象的",
+      "example": "抽象性，抽象化 It gave too much weight to what children say they enjoy, rather than stretching them to develop their capacity for abstract"
+    },
+    {
+      "word": "accusation",
+      "chinese": "指控，指责",
+      "example": ""
+    },
+    {
+      "word": "apartheid",
+      "chinese": "隔离",
+      "example": "This is contributing towards what Perks describes as “educational apartheid.” appall appalling"
+    },
+    {
+      "word": "使惊恐",
+      "chinese": "骇人听闻的",
+      "example": "This would have appalled Snow, who came from a lower middle-class background and grew up with few material advantages. backbone"
+    },
+    {
+      "word": "bail out of",
+      "chinese": "保释",
+      "example": "摆脱出来 Independent schools are bailing out of the new science GCSE in favour of the international GCSE."
+    },
+    {
+      "word": "barbarism",
+      "chinese": "野蛮",
+      "example": "Human beings are capable of moving from barbarism to civilisation by using their intellectual and moral capacities. commentator"
+    },
+    {
+      "word": "commentary",
+      "chinese": "评论员",
+      "example": "评论 评论（文章） The controversy has been turned over and pulled apart by commentators from all"
+    },
+    {
+      "word": "compass",
+      "chinese": "界限，范围",
+      "example": "This question is beyond the compass of today’s human mind. conflate 合并，混合"
+    },
+    {
+      "word": "controversial",
+      "chinese": "争议",
+      "example": "有争议的 The Snow/Leavis controversy raised the most profound questions about the nature of education and what we expect it to achieve."
+    },
+    {
+      "word": "counter",
+      "chinese": "反击的",
+      "example": "His counter-lecture was astonishingly"
+    },
+    {
+      "word": "courteous",
+      "chinese": "礼貌",
+      "example": "彬彬有礼的 Arnold was responding—with infinitely more courtesy than Leavis—to an earlier lecture by T. H. Huxley."
+    },
+    {
+      "word": "dictation",
+      "chinese": "命令，要求;",
+      "example": "口述 听写；口述 The British system dictates that the children would be pushed towards the “traditional"
+    },
+    {
+      "word": "discrete",
+      "chinese": "不相关联的；",
+      "example": "离散的 He argued that it treated science as a branch of media studies, rather than as a group of discrete bodies of knowledge to be"
+    },
+    {
+      "word": "disdainfully",
+      "chinese": "鄙视，轻蔑",
+      "example": "鄙视的，轻蔑的 鄙视地，轻蔑地 The gentlemanly disdain for science that irritated Huxley and Snow was nothing to"
+    },
+    {
+      "word": "dismiss",
+      "chinese": "不予考虑",
+      "example": "不予理会；解散 Snow was right to criticise the supercilious dismissal of science as not fit for gentlemen."
+    },
+    {
+      "word": "distinctively",
+      "chinese": "区别",
+      "example": "特殊的 有区别地，与众不 同地 “The Two Cultures” exhibits an utter lack of"
+    },
+    {
+      "word": "don",
+      "chinese": "（牛津、剑桥大学",
+      "example": "的）教师 He is a history don at Cambridge. enquiry 探究"
+    },
+    {
+      "word": "equation",
+      "chinese": "等式",
+      "example": ""
+    },
+    {
+      "word": "eternity",
+      "chinese": "不朽的",
+      "example": "永恒，不朽 To his eternal credit, he said that the text should be published as it stood. fellowship"
+    },
+    {
+      "word": "fellow",
+      "chinese": "研究员职位; 研究",
+      "example": "奖学金 研究员 His fellowship"
+    },
+    {
+      "word": "forsake",
+      "chinese": "放弃",
+      "example": "To forsake good for the sake of gold is not for me. holocaust 浩劫"
+    },
+    {
+      "word": "infant",
+      "chinese": "婴儿期",
+      "example": "婴儿 Most of their children die in infancy. He came to England in his infancy."
+    },
+    {
+      "word": "inferiority",
+      "chinese": "下等的；自卑的",
+      "example": "低人一等；自卑； 次品 Humanities professors who sneered at science as an inferior branch of learning"
+    },
+    {
+      "word": "intellect",
+      "chinese": "知识分子",
+      "example": "才智 His theme was the dangerously wide gap that had opened up between scientists and “literary intellectuals.”"
+    },
+    {
+      "word": "intensify",
+      "chinese": "强烈，强度",
+      "example": "强烈的 加强，强化，激化 Such was the intensity of debate that it might be supposed that these were age-old"
+    },
+    {
+      "word": "libel",
+      "chinese": "诽谤",
+      "example": "Both publishers, seeking to avoid an action for libel, contacted Snow to ask if he required any changes. He claimed he had been libelled in an"
+    },
+    {
+      "word": "literate",
+      "chinese": "素养；读写能力",
+      "example": "具备读写能力的 The three disciplines of chemistry, physics and biology were conflated as “scientific literacy.”"
+    },
+    {
+      "word": "major",
+      "chinese": "多数",
+      "example": "主要的；主修科目 The majority of science teachers in schools lacked a relevant degree. mediocre"
+    },
+    {
+      "word": "mediocrity",
+      "chinese": "平庸的",
+      "example": "平庸，庸才 Although Snow had been trained as a scientist before becoming a writer, his novels were mediocre."
+    },
+    {
+      "word": "mount",
+      "chinese": "登上",
+      "example": "On May 7, 1959, the celebrated novelist C. P. Snow mounted the podium in the Senate House in Cambridge to deliver that year’s Rede Lecture."
+    },
+    {
+      "word": "perception",
+      "chinese": "意识到",
+      "example": "感觉，洞察力 In September, 2006, such an attempt was finally made, in response to a perceived crisis in science education."
+    },
+    {
+      "word": "podium",
+      "chinese": "讲台",
+      "example": "On May 7 1959, the celebrated novelist C. P. Snow mounted the podium in the Senate House in Cambridge to deliver that year’s Rede Lecture."
+    },
+    {
+      "word": "provocative",
+      "chinese": "挑衅，激起",
+      "example": "煽动的，挑衅的 No one could have predicted the extent of the debate that “The Two Cultures” provoked."
+    },
+    {
+      "word": "pungent",
+      "chinese": "尖刻的",
+      "example": "The old debate between arts and sciences, to which they gave the most pungent expression, is now completely out of date. The article is written in a pungent style."
+    },
+    {
+      "word": "recount",
+      "chinese": "详细叙述，讲述",
+      "example": "The Nobel Prize-winning scientist Sir Andrew Huxley recounts that, when he switched from classics to physics, the headmaster of Westminster School accused"
+    },
+    {
+      "word": "revulsion",
+      "chinese": "厌恶",
+      "example": "“I respect you for the strength of your aesthetic revulsion,” he said. She felt a deep sense of revulsion at the violence."
+    },
+    {
+      "word": "rigour",
+      "chinese": "苛刻",
+      "example": "The academic rigour that characterised all kinds of teaching is also largely a thing of the past. The crime will be treated with the full"
+    },
+    {
+      "word": "rivalry",
+      "chinese": "对手，敌手；",
+      "example": "竞争的，敌对的； 与……竞争 竞争，对抗 Science now faces the charge that it is only"
+    },
+    {
+      "word": "rumbustious",
+      "chinese": "喧闹的",
+      "example": "T. H. Huxley was known as “Darwin’s Bulldog” for his rumbustious defence of evolution. season with"
+    },
+    {
+      "word": "seasoning",
+      "chinese": "给……加调料",
+      "example": "调味品 His counter-lecture was so astonishingly vitriolic, seasoned with an almost toxic dose of the most vulgar abuse…"
+    },
+    {
+      "word": "sneer",
+      "chinese": "讥笑",
+      "example": "You may sneer, but a lot of people like this kind of music. snobbery snob"
+    },
+    {
+      "word": "snobbish",
+      "chinese": "势利",
+      "example": "势利眼 势利的 The British system, he argued, forced children to specialise at an unusually early"
+    },
+    {
+      "word": "specialise",
+      "chinese": "主修",
+      "example": "He decided to specialise in engineering. steer 引向 The bright boys were expected to read"
+    },
+    {
+      "word": "supercilious",
+      "chinese": "高傲的",
+      "example": "Snow was right to criticise the supercilious dismissal of science as not fit for gentlemen. His manner is supercilious and arrogant. superior"
+    },
+    {
+      "word": "superiority",
+      "chinese": "更优越的",
+      "example": "优越 Science now faces the charge that it is only one way of understanding the world, not necessarily superior to rival conceptions."
+    },
+    {
+      "word": "suspicious",
+      "chinese": "疑心",
+      "example": "怀疑的 More importantly, the gentlemanly disdain for science that irritated Huxley and Snow was as nothing to the extraordinary"
+    },
+    {
+      "word": "thermodynamics",
+      "chinese": "热力学",
+      "example": ""
+    },
+    {
+      "word": "think tank",
+      "chinese": "智囊团",
+      "example": ""
+    },
+    {
+      "word": "transmission",
+      "chinese": "传递",
+      "example": "传输 Parents transmit some"
+    },
+    {
+      "word": "distinguished",
+      "chinese": "平庸的",
+      "example": "出色的 He is intellectually as undistinguished as it is possible to be. vaccine"
+    },
+    {
+      "word": "vaccinate",
+      "chinese": "疫苗",
+      "example": "打疫苗 Children were encouraged to discuss topical issues such as global warming and MMR vaccines, with particular reference to media"
+    },
+    {
+      "word": "invalid",
+      "chinese": "有效的",
+      "example": "有效性 无效的 Science was as valid an intellectual training as the classics."
+    },
+    {
+      "word": "vitriolic",
+      "chinese": "辛辣的",
+      "example": "The newspaper launched a vitriolic attack on the president. vulgar vulgarity"
+    },
+    {
+      "word": "粗俗的",
+      "chinese": "粗俗",
+      "example": "The film is tasteless, vulgar and badly shot."
+    }
+  ],
+  "Unit 5": [
+    {
+      "word": "accumulative",
+      "chinese": "积聚",
+      "example": "堆积物 累积而成的 These forces will accumulate and create a negative stress reaction."
+    },
+    {
+      "word": "antagonism",
+      "chinese": "敌对",
+      "example": "Excessive antagonism can lead to trade wars and then everyone loses. catastrophe catastrophic"
+    },
+    {
+      "word": "灾难",
+      "chinese": "灾难性的",
+      "example": "Sometimes, of course, life’s little crises look like gigantic catastrophes!"
+    },
+    {
+      "word": "charged up",
+      "chinese": "充满活力的，充满",
+      "example": "能量的 With the stress reduced, you are far more likely to be reinvigorated or charged up! cleansing"
+    },
+    {
+      "word": "coming down on",
+      "chinese": "袭击",
+      "example": "Everything is coming down on you all at once. deplete depletion"
+    },
+    {
+      "word": "耗尽",
+      "chinese": "消耗，耗损",
+      "example": "Stress depletes both energy and motivation. diversion divert 消遣"
+    },
+    {
+      "word": "doggedly",
+      "chinese": "顽强地",
+      "example": "The real heroes are those who doggedly and joyfully work at becoming more lively and self-actualizing on a daily basis. down time"
+    },
+    {
+      "word": "drains away",
+      "chinese": "使渐渐枯竭",
+      "example": "Procrastination drains away both time and energy and leaves you with self-doubt and self-delusion. dumb mistakes"
+    },
+    {
+      "word": "dwell on",
+      "chinese": "念念不忘",
+      "example": "Are you a person who dwells on past unpleasant experiences and incidents? endorphins 内啡肽"
+    },
+    {
+      "word": "inhale",
+      "chinese": "呼气",
+      "example": "吸气 It might even help if you count one as you exhale. fraternity"
+    },
+    {
+      "word": "fraternal",
+      "chinese": "兄弟会；博爱",
+      "example": "兄弟般的 He’s a member of the medical fraternity."
+    },
+    {
+      "word": "frustrate",
+      "chinese": "挫败",
+      "example": "挫败的 使挫败 Her words made his heart burn with frustration."
+    },
+    {
+      "word": "gigantic",
+      "chinese": "巨大的",
+      "example": "The earth may be thought of as a gigantic magnet. gnawing 折磨人的"
+    },
+    {
+      "word": "grudgingly",
+      "chinese": "怨恨，积怨",
+      "example": "不情愿的 勉强地 Are you a person who carries grudges? ignite"
+    },
+    {
+      "word": "ignition",
+      "chinese": "引起，激起；点燃，",
+      "example": "点火 点火装置；点燃 We can develop strategies to cope with stressful situations and rekindle the spark"
+    },
+    {
+      "word": "hinge on",
+      "chinese": "取决于",
+      "example": "Your personal advance hinges on efforts. hostility hostile 敌意"
+    },
+    {
+      "word": "infectious",
+      "chinese": "感染",
+      "example": "感染 易传染的 There is no vaccine against HIV infection. insidiously"
+    },
+    {
+      "word": "irritable",
+      "chinese": "易激怒",
+      "example": "易激怒的 Common signs of"
+    },
+    {
+      "word": "minimum",
+      "chinese": "使最小化",
+      "example": "最小的 最低限度 You can minimize the stress of frustration by learning when to stop something."
+    },
+    {
+      "word": "motto",
+      "chinese": "座右铭",
+      "example": "Memorize and repeat this motto: Action Today. Not tomorrow! mount 增加"
+    },
+    {
+      "word": "negative",
+      "chinese": "负面的，消极的",
+      "example": "What you need to know first is that stress is not always negative. nutrition nutritious"
+    },
+    {
+      "word": "nutrient",
+      "chinese": "营养",
+      "example": "营养丰富的 营养物质 The second thing we need to do is to engage in exercise and practice good"
+    },
+    {
+      "word": "physiology",
+      "chinese": "生理的",
+      "example": "生理学 These techniques can"
+    },
+    {
+      "word": "proactive",
+      "chinese": "有能动性的",
+      "example": "Being proactive requires plans and actions. procrastination procrastinate"
+    },
+    {
+      "word": "reinforcement",
+      "chinese": "加强，增强",
+      "example": "增强 Reinforce your sense of accomplishment, even in the face of failure. reinvigorate"
+    },
+    {
+      "word": "reinvigoration",
+      "chinese": "使振作",
+      "example": "精力旺盛的 使人恢复生气的 重新振作 What you need in times of stress is an"
+    },
+    {
+      "word": "rejuvenating",
+      "chinese": "焕发青春的",
+      "example": "使人焕发青春的 I have witnessed renewed invigoration, a refreshed view of life and classes, and a rejuvenated spirit."
+    },
+    {
+      "word": "rekindling",
+      "chinese": "重新点燃",
+      "example": "使人重新点燃激情 的 We can develop strategies to cope with stressful situations and rekindle the spark"
+    },
+    {
+      "word": "revenge",
+      "chinese": "报复",
+      "example": ""
+    },
+    {
+      "word": "self-actualization",
+      "chinese": "使人自我实现的",
+      "example": "自我实现 The real heroes are those who doggedly and joyfully work at becoming more lively and self-actualizing on a daily basis."
+    },
+    {
+      "word": "self-delusion",
+      "chinese": "自欺欺人",
+      "example": "Procrastinating does not save your time or energy; it drains away both time and energy and leaves you with self-doubt and self-delusion."
+    },
+    {
+      "word": "self-esteem",
+      "chinese": "自尊",
+      "example": "The school’s aim is to build the self-esteem of the children. sorority 姐妹会"
+    },
+    {
+      "word": "stressed out",
+      "chinese": "精疲力竭的",
+      "example": "When you get stressed out sometime, try sitting there for ten or fifteen minutes and just concentrate on your breathing. susceptibility to"
+    },
+    {
+      "word": "to",
+      "chinese": "易于",
+      "example": "易受感染的 We often recognize stress in a rapid pulse, increased blood pressure, frequent illness, unusual susceptibility to infection."
+    },
+    {
+      "word": "triumphant",
+      "chinese": "胜利",
+      "example": "得意洋洋的 There are no easy triumphs. underestimate overestimate"
+    },
+    {
+      "word": "低估",
+      "chinese": "高估",
+      "example": "Don’t underestimate the importance of exercise to self-motivation. wallow in 沉湎于"
+    },
+    {
+      "word": "wear you out",
+      "chinese": "耗尽精力",
+      "example": "Excessive worry has a direct effect on your energy level—it wears you out."
+    }
+  ],
+  "Unit 6": [
+    {
+      "word": "adherence",
+      "chinese": "遵守，坚持",
+      "example": ""
+    },
+    {
+      "word": "ambiguity",
+      "chinese": "含糊的",
+      "example": "模棱两可 The line between misrepresentation of data and good methodology is sometimes ambiguous."
+    },
+    {
+      "word": "cook",
+      "chinese": "篡改（数据）",
+      "example": "Scientists “cook” the data when they design tests or experiments in order to obtain results that will be positive. deceive"
+    },
+    {
+      "word": "deception",
+      "chinese": "欺骗",
+      "example": ""
+    },
+    {
+      "word": "deviated",
+      "chinese": "背离",
+      "example": "偏离的 Honesty is the best policy in science and deviations from this standard require a special justification."
+    },
+    {
+      "word": "discretion",
+      "chinese": "酌情处理权，判断",
+      "example": "力 If scientists are justified in using various statistical techniques"
+    },
+    {
+      "word": "elimination",
+      "chinese": "剔除，排除",
+      "example": ""
+    },
+    {
+      "word": "unethical",
+      "chinese": "道德规范",
+      "example": "道德的 不道德的 Most scientists view fabrication and falsification as serious violations of"
+    },
+    {
+      "word": "fabrication",
+      "chinese": "捏造",
+      "example": ""
+    },
+    {
+      "word": "falsification",
+      "chinese": "歪曲",
+      "example": ""
+    },
+    {
+      "word": "fudging",
+      "chinese": "含糊其辞",
+      "example": "Fudging occurs when scientists try to make results appear to be better than they really are. hypotheses (复数)"
+    },
+    {
+      "word": "hypothesize",
+      "chinese": "假说，假设",
+      "example": ""
+    },
+    {
+      "word": "integrity",
+      "chinese": "正直",
+      "example": "Any lie can damage the integrity of the research process. misrepresenting misrepresent"
+    },
+    {
+      "word": "曲解",
+      "chinese": "失实地表述",
+      "example": "The line between accurate representation and misrepresenting is often not clear cut. motive"
+    },
+    {
+      "word": "motivation",
+      "chinese": "动机",
+      "example": "动力 It is important to define dishonesty in terms of motives because motives play a key role in our assessment of human"
+    },
+    {
+      "word": "parody",
+      "chinese": "戏仿",
+      "example": "Parody is a form of dishonesty, though it might not be unethical. plea 请求"
+    },
+    {
+      "word": "promote",
+      "chinese": "促进",
+      "example": "Honesty also promotes the cooperation and trust necessary"
+    },
+    {
+      "word": "recalcitrant",
+      "chinese": "棘手的，难以解释",
+      "example": "的 Scientists sometimes have good reasons for eliminating or ignoring recalcitrant data."
+    },
+    {
+      "word": "reign",
+      "chinese": "盛行",
+      "example": "Neither the search for knowledge nor the solutions to practical problems can go forward when dishonesty reigns. satire"
+    },
+    {
+      "word": "scandal",
+      "chinese": "丑闻",
+      "example": "One might argue that parody is not unethical when it is used to expose corruption and scandal in politics and the academy."
+    },
+    {
+      "word": "scrupulously",
+      "chinese": "谨慎地",
+      "example": "Honest scientists are scrupulously careful to adhere to all known truth. spoof 戏弄"
+    },
+    {
+      "word": "spring",
+      "chinese": "出现",
+      "example": "Dishonesty and error produce similar consequences but they spring from different motives. subjectivity"
+    },
+    {
+      "word": "subjective",
+      "chinese": "主观性",
+      "example": "主观的 Many people who work in cultural studies argue for the subjectivity of knowledge, truth and reality."
+    },
+    {
+      "word": "trimming",
+      "chinese": "修剪",
+      "example": "The most common forms of misrepre- sentation are known as trimming and fudging. unbiased"
+    },
+    {
+      "word": "intelligibility",
+      "chinese": "费解的",
+      "example": "明白易懂的 可理解性 The paper contained numerous “red flags,” such as errors in reasoning and"
+    }
+  ],
+  "Unit 7": [
+    {
+      "word": "absence",
+      "chinese": "没有",
+      "example": "Many or most inventions were developed by the people driven by curiosity, in the absence of any initial demand for the product they had in mind. breakthrough"
+    },
+    {
+      "word": "atomic bomb",
+      "chinese": "原子弹",
+      "example": ""
+    },
+    {
+      "word": "brick",
+      "chinese": "砖",
+      "example": ""
+    },
+    {
+      "word": "bronze",
+      "chinese": "铜",
+      "example": ""
+    },
+    {
+      "word": "changeover",
+      "chinese": "转变，完全改变",
+      "example": "Even in the largest American cities, the changeover took 50 years. clay 黏土"
+    },
+    {
+      "word": "compatibility",
+      "chinese": "一致的，兼容的",
+      "example": "兼容性 Society adopts the solution if it is compatible with the"
+    },
+    {
+      "word": "concession",
+      "chinese": "勉强承认",
+      "example": "让步 Only after about 20 years did Edison reluctantly concede that the main use of his phonograph was to record and play music."
+    },
+    {
+      "word": "with",
+      "chinese": "满意",
+      "example": "满足于 Public contentment with horses and railroads remained high until World War I. cotton gin"
+    },
+    {
+      "word": "cotton mill",
+      "chinese": "纺织厂，纱厂",
+      "example": ""
+    },
+    {
+      "word": "cumulatively",
+      "chinese": "累积地",
+      "example": "My conclusion is that technology develops cumulatively, rather than in isolated heroic acts. debasement"
+    },
+    {
+      "word": "denigrate",
+      "chinese": "诋毁",
+      "example": "Inventors thereby have a financial incentive to denigrate or ignore previous work."
+    },
+    {
+      "word": "detraction",
+      "chinese": "有损于",
+      "example": "诽谤，贬低 The scandal will not detract from his fame. dictating machine dictation"
+    },
+    {
+      "word": "口述记录机",
+      "chinese": "口述，听写",
+      "example": "Within another few years he changed his mind and did enter business to sell phonographs— but for use as office dictating machines. entrepreneur"
+    },
+    {
+      "word": "ship",
+      "chinese": "企业家",
+      "example": "企业家精神 Other entrepreneurs created jukeboxes by arranging for a phonograph to play popular music at the drop of a coin."
+    },
+    {
+      "word": "equivalence",
+      "chinese": "与……相等",
+      "example": "等价，等值 That project succeeded in three years, at a cost of $2 billion (equivalent to over $20 billion today)."
+    },
+    {
+      "word": "explicitness",
+      "chinese": "清楚的，明确的",
+      "example": "清楚地，明确地 明确性，清晰性 In 1942, in the middle of World War II, the U.S. government set up the Manhattan Project"
+    },
+    {
+      "word": "extraction",
+      "chinese": "提取",
+      "example": "People learned to extract metals from ores. fiber 纤维"
+    },
+    {
+      "word": "fictional",
+      "chinese": "杜撰的故事",
+      "example": "虚构的 Unfortunately this is only a splendid fiction. foresee foresight"
+    },
+    {
+      "word": "预见，预知",
+      "chinese": "先见之明",
+      "example": "That makes it difficult for an inventor to foresee whether his or her awful prototype might eventually find a use and thus warrant more time and expense to develop it."
+    },
+    {
+      "word": "glide",
+      "chinese": "滑翔机",
+      "example": "滑翔，滑行 The Wright brothers’ manned powered airplane was preceded by the manned unpowered gliders of Otto Lilienthal and the unmanned"
+    },
+    {
+      "word": "inaugurate",
+      "chinese": "开启，开创",
+      "example": "All this is not to deny that Watt, Edison, the Wright brothers, and Morse made big improvements and"
+    },
+    {
+      "word": "incandescent",
+      "chinese": "白炽灯",
+      "example": "Edison’s famous “invention” of"
+    },
+    {
+      "word": "installation",
+      "chinese": "安装",
+      "example": "装置 Gottfried Daimler got around to installing  an engine on a bicycle to create the first motorcycle; he waited until 1896 to build the"
+    },
+    {
+      "word": "jukebox",
+      "chinese": "自动唱片点唱机",
+      "example": ""
+    },
+    {
+      "word": "laborious",
+      "chinese": "艰苦的",
+      "example": ""
+    },
+    {
+      "word": "limestone",
+      "chinese": "石灰石",
+      "example": ""
+    },
+    {
+      "word": "lobby",
+      "chinese": "游说",
+      "example": "Gun control advocates are lobbying hard for new laws. lurk 潜伏"
+    },
+    {
+      "word": "locomotive",
+      "chinese": "火车头；机车",
+      "example": ""
+    },
+    {
+      "word": "be objected to",
+      "chinese": "反对",
+      "example": "反对 对……表示反对"
+    },
+    {
+      "word": "ore",
+      "chinese": "矿石",
+      "example": ""
+    },
+    {
+      "word": "patent",
+      "chinese": "专利（权、品）",
+      "example": "Each year, the United States issues about 70,000 patents. phonograph 留声机"
+    },
+    {
+      "word": "pottery",
+      "chinese": "陶器",
+      "example": ""
+    },
+    {
+      "word": "precursor",
+      "chinese": "先驱者",
+      "example": "The ideal invention is one that arises without any precursors."
+    },
+    {
+      "word": "predecessor",
+      "chinese": "前辈",
+      "example": "All recognized famous inventors had capable predecessors and successors. preserve preservation"
+    },
+    {
+      "word": "prioritize",
+      "chinese": "首要任务",
+      "example": "把……视为首要 任务"
+    },
+    {
+      "word": "propel",
+      "chinese": "推进的",
+      "example": "推进器 推进 While James Watt designed his steam engine to pump water from mines, it soon was supplying"
+    },
+    {
+      "word": "proposition",
+      "chinese": "提议",
+      "example": "提议，建议 主张；命题 He published an article proposing ten uses to which his invention might be put."
+    },
+    {
+      "word": "prospective",
+      "chinese": "期望；前景，",
+      "example": "未来的，有可能 的，有希望的 Would-be inventors,"
+    },
+    {
+      "word": "prototypical",
+      "chinese": "原型",
+      "example": "典型的 Metal-wheeled chariots are the prototype of the tanks of modern warfare. pump"
+    },
+    {
+      "word": "recommendation",
+      "chinese": "使自己受欢迎",
+      "example": ""
+    },
+    {
+      "word": "reproduce",
+      "chinese": "复制；再现；繁",
+      "example": "殖 The reproduction of music was not high on Edison’s list of priorities. It is illegal to reproduce these worksheets"
+    },
+    {
+      "word": "splendid",
+      "chinese": "辉煌的，杰出的",
+      "example": ""
+    },
+    {
+      "word": "successor",
+      "chinese": "继承者",
+      "example": ""
+    },
+    {
+      "word": "supplant",
+      "chinese": "排挤掉，代替",
+      "example": "Trucks began to supplant horse-drawn wagons in industrialized countries. supplement supplementary"
+    },
+    {
+      "word": "补充",
+      "chinese": "补充的",
+      "example": "Horses had been supplying people’s land transportation needs for nearly 6,000 years, supplemented increasingly by steam-powered railroads for several decades."
+    },
+    {
+      "word": "spout",
+      "chinese": "茶壶口",
+      "example": "James Watt invented the steam engine in 1769, supposedly inspired by watching steam rise from a teakettle’s spout. transistor"
+    },
+    {
+      "word": "unanticipated",
+      "chinese": "不曾料到的",
+      "example": "Still other devices, invented to serve one purpose, eventually found most of their use for other, unanticipated purposes. vice versa"
+    },
+    {
+      "word": "warrant",
+      "chinese": "保证，担保；",
+      "example": "授权令 The prototype eventually found a use and thus warrant more time and expense to develop it. Police confirmed that they had issued a"
+    }
+  ],
+  "Unit 8": [
+    {
+      "word": "alternate",
+      "chinese": "备选方案",
+      "example": "替代的 交替地 轮流 It seems clear that is all we can do. There"
+    },
+    {
+      "word": "assume",
+      "chinese": "假定，假设",
+      "example": "Managers rarely stop and question the assumptions behind team mania. I think we can safely assume that this situation will continue."
+    },
+    {
+      "word": "compel",
+      "chinese": "令人叹服的",
+      "example": ""
+    },
+    {
+      "word": "comply with",
+      "chinese": "服从",
+      "example": "Procedures that must be followed to ensure full compliance with the law. default 默认的"
+    },
+    {
+      "word": "dire",
+      "chinese": "可怕的",
+      "example": "Social ostracism and exclusion can have dire consequences for the person(s) involved. drawback"
+    },
+    {
+      "word": "empower",
+      "chinese": "赋权",
+      "example": "He said other issues on the agenda included not only debt relief and trade, but also health, education, and women’s empowerment."
+    },
+    {
+      "word": "extensive",
+      "chinese": "扩大，延伸",
+      "example": "延伸 广泛的 Long term"
+    },
+    {
+      "word": "fluidity",
+      "chinese": "流动的",
+      "example": ""
+    },
+    {
+      "word": "foster",
+      "chinese": "培养",
+      "example": "There is some evidence that teams foster “groupthink” and compliance. gear be geared to"
+    },
+    {
+      "word": "generate",
+      "chinese": "产生，产出",
+      "example": ""
+    },
+    {
+      "word": "hierarchical",
+      "chinese": "等级制度",
+      "example": "分等级的 In a classic hierarchy we have a span-of-control that provides the boundaries for typical team sizes."
+    },
+    {
+      "word": "ideological",
+      "chinese": "思想意识",
+      "example": "意识形态的 Organizations are often wedded to a teamwork ideology. insofar"
+    },
+    {
+      "word": "在……情况下，",
+      "chinese": "在……范围内",
+      "example": "Teams provide a solid foundation for innovation, insofar that two heads, or more, are better than one head. mania"
+    },
+    {
+      "word": "optimal",
+      "chinese": "不理想的",
+      "example": "最优的 Non-optimal composition of the team results in underperformance. ostracism"
+    },
+    {
+      "word": "prioritize",
+      "chinese": "轻重缓急",
+      "example": ""
+    },
+    {
+      "word": "pull off",
+      "chinese": "做成事情",
+      "example": "They are likely to “pull off” what individuals cannot. relocate relocation"
+    },
+    {
+      "word": "synergy",
+      "chinese": "协同效应",
+      "example": "Teams create synergy and provide a solid foundation for problem solving. thrive on 靠……而发展繁荣"
+    },
+    {
+      "word": "underperforming",
+      "chinese": "工作表现不佳",
+      "example": "表现不佳 工作表现不好的 New pay systems reward productivity, quality, service and teamwork while"
+    },
+    {
+      "word": "wedded to",
+      "chinese": "固守",
+      "example": "Organizations are often wedded to a teamwork ideology."
+    }
+  ],
+  "Unit 9": [
+    {
+      "word": "信徒，拥护者",
+      "chinese": "遵守",
+      "example": ""
+    },
+    {
+      "word": "anthropology",
+      "chinese": "人类学家",
+      "example": "人类学"
+    },
+    {
+      "word": "asteroid",
+      "chinese": "小行星",
+      "example": "No one who cast his lot with the theory that a killer asteroid sent the dinosaurs into extinction who now reads the impact-crater evidence as implicating"
+    },
+    {
+      "word": "break rank with",
+      "chinese": "与……分道扬镳",
+      "example": "与……持不同立场 Physicist Marcelo Gleiser of Dartmouth breaks ranks with almost every physicist since Einstein, and with his own younger"
+    },
+    {
+      "word": "cherished",
+      "chinese": "珍爱的",
+      "example": "Scientists are expected to willingly, even eagerly, abandon cherished beliefs when new evidence undercuts them. chuck"
+    },
+    {
+      "word": "concession",
+      "chinese": "承认",
+      "example": "对……让步"
+    },
+    {
+      "word": "contention",
+      "chinese": "有争论的",
+      "example": "争论"
+    },
+    {
+      "word": "腼腆的，",
+      "chinese": "害羞的",
+      "example": "Please don’t be so coy."
+    },
+    {
+      "word": "dinosaur",
+      "chinese": "恐龙",
+      "example": ""
+    },
+    {
+      "word": "passion",
+      "chinese": "冷静的",
+      "example": "热烈的 激情 Their views are based on a dispassionate evaluation of empirical evidence."
+    },
+    {
+      "word": "disposition",
+      "chinese": "特征，倾向",
+      "example": "Men have a biological disposition to kill mates who cheat on them. empirical"
+    },
+    {
+      "word": "end on an up note",
+      "chinese": "以乐观的笔调结束",
+      "example": ""
+    },
+    {
+      "word": "enhance",
+      "chinese": "增强，提高",
+      "example": ""
+    },
+    {
+      "word": "esthetics",
+      "chinese": "审美地",
+      "example": "美学，审美 Unification may be"
+    },
+    {
+      "word": "extra dimension",
+      "chinese": "额外维度",
+      "example": ""
+    },
+    {
+      "word": "fickle",
+      "chinese": "负心的，易变的",
+      "example": "When lovers do it, we complain they’re fickle."
+    },
+    {
+      "word": "有缺陷的",
+      "chinese": "缺陷",
+      "example": "Some flawed ideas may ignite your curiosity and imagination, both of which have the ability to change the dynamics of everything. His character flaws such as stubbornness,"
+    },
+    {
+      "word": "flip-flop",
+      "chinese": "摇摆不定的人",
+      "example": "突然改变观点 When politicians change their minds, they are tarred as flip-floppers. flotsam"
+    },
+    {
+      "word": "gravity",
+      "chinese": "地心引力",
+      "example": "Gleiser has written dozens of papers proposing routes to the unification of gravity and quantum mechanics. impact-crater"
+    },
+    {
+      "word": "plaque",
+      "chinese": "斑块",
+      "example": "Some scientists rose to fame arguing that Alzheimer’s disease is caused by sticky brain plaques. promiscuous"
+    },
+    {
+      "word": "relativist",
+      "chinese": "相对主义",
+      "example": "相对性 相对的 相对主义者 An anthropologist is now uncomfortable"
+    },
+    {
+      "word": "rumination",
+      "chinese": "深思，沉思",
+      "example": "沉思 But if you are allowed to change your mind, you ruminate on both the positive and negative aspects of the choice, which"
+    },
+    {
+      "word": "seduction",
+      "chinese": "有魅力的，有诱惑",
+      "example": "力的 引诱，诱惑"
+    },
+    {
+      "word": "shipwrecked",
+      "chinese": "遭海难的",
+      "example": ""
+    },
+    {
+      "word": "stake",
+      "chinese": "利害关系",
+      "example": "But it’s fascinating how scientists with an intellectual stake in a particular side of a debate tend to see flaws in studies that undercut their dearly held views."
+    },
+    {
+      "word": "stroke",
+      "chinese": "中风",
+      "example": "Hormone replacement therapy increases the risk of heart attacks as well as stroke and breast cancer. superstring"
+    },
+    {
+      "word": "be tarred as",
+      "chinese": "玷污",
+      "example": "因……而声名狼藉 When politicians do it, they’re tarred as flip-floppers. topple"
+    },
+    {
+      "word": "undercut",
+      "chinese": "削弱",
+      "example": ""
+    },
+    {
+      "word": "undermine",
+      "chinese": "破坏，削弱……的",
+      "example": "基础 The studies that undermine that position, they say, are fatally flawed."
+    }
+  ],
+  "Unit 10": [
+    {
+      "word": "ample",
+      "chinese": "充分的",
+      "example": "NEA provided ample evidence of the decline of reading for pleasure, particularly among the young."
+    },
+    {
+      "word": "arcane",
+      "chinese": "神秘的",
+      "example": ""
+    },
+    {
+      "word": "bestow",
+      "chinese": "给予，赋予",
+      "example": "In bestowing the power of uniformity, preservation, and replication, the printing press inaugurated an era of scholarly revision of existing knowledge."
+    },
+    {
+      "word": "complacent",
+      "chinese": "自我满足感",
+      "example": "自满的，得意的 Literacy is now nearly universal in the"
+    },
+    {
+      "word": "obsessed",
+      "chinese": "追求方便的",
+      "example": "We are increasingly distractible, impatient, and convenience-obsessed. contemplation contemplate"
+    },
+    {
+      "word": "cue",
+      "chinese": "提示",
+      "example": "The “outer-directed” personality takes his cues from others and constantly reinvents himself. devotional"
+    },
+    {
+      "word": "devoted",
+      "chinese": "有关宗教信仰的",
+      "example": "忠诚，虔诚 专心的 Devotional reading was constant and aloud. endorse"
+    },
+    {
+      "word": "eviscerate",
+      "chinese": "去除精华",
+      "example": "It changed its focus from broadening the canon to eviscerating it by purging the contributions of “dead white males.” eons"
+    },
+    {
+      "word": "fad",
+      "chinese": "一时流行的狂热",
+      "example": "Digital literacy’s boosters are not unlike the people who were swept up in the multiculturalism fad of the 1980s and the 1990s."
+    },
+    {
+      "word": "feverish",
+      "chinese": "狂热的",
+      "example": "But if enthusiasm for the new digital literacy runs high, it also runs to feverish extremes."
+    },
+    {
+      "word": "flicker",
+      "chinese": "闪烁",
+      "example": ""
+    },
+    {
+      "word": "foraging",
+      "chinese": "搜集，搜寻",
+      "example": ""
+    },
+    {
+      "word": "inaugural",
+      "chinese": "揭开序幕",
+      "example": "开始的；就职演讲 The printing press inaugurated an era of scholarly revision of existing knowledge. instill"
+    },
+    {
+      "word": "irrevocably",
+      "chinese": "不可挽回地",
+      "example": "Our new communications technologies have irrevocably altered the reading culture. mediate"
+    },
+    {
+      "word": "mediation",
+      "chinese": "起中介作用",
+      "example": "调解 The screen mediates everything from our most private"
+    },
+    {
+      "word": "monastery",
+      "chinese": "修道院",
+      "example": "Far from the quiet contemplation we imagine, monasteries were actually “communities of mumblers.” navigation"
+    },
+    {
+      "word": "navigate",
+      "chinese": "航行，航海",
+      "example": "航行，驾驶 It is the busiest port of entry for popular culture and requires navigation skills different from those that helped us master"
+    },
+    {
+      "word": "outer-directed",
+      "chinese": "外向型的",
+      "example": ""
+    },
+    {
+      "word": "patron",
+      "chinese": "赞助",
+      "example": "资助人，赞助人 Regular reading is strongly correlated with civic engagement, patronage of the arts, and charity work."
+    },
+    {
+      "word": "pixel",
+      "chinese": "像素",
+      "example": "The rustle of the book’s turning page competes with the flicker of the screen’s twitching pixel. prestige"
+    },
+    {
+      "word": "prestigious",
+      "chinese": "声望",
+      "example": "有声望的 It remains an open question whether the new “reading class” will “have both power and prestige associated with an increasingly"
+    },
+    {
+      "word": "purge",
+      "chinese": "清除，排除",
+      "example": ""
+    },
+    {
+      "word": "quintessential",
+      "chinese": "典型的，精萃的",
+      "example": "The book is modernity’s quintessential technology."
+    },
+    {
+      "word": "retire",
+      "chinese": "结束，放弃",
+      "example": "What does it tell us about ourselves that we may soon retire this most remarkable, five-hundred-year-old technology? rustle"
+    },
+    {
+      "word": "self-appointed",
+      "chinese": "自封的",
+      "example": "Enthusiasts and self-appointed experts assure us that this new digital literacy represents an advance for mankind. solitary"
+    },
+    {
+      "word": "sophisticated",
+      "chinese": "成熟的",
+      "example": ""
+    },
+    {
+      "word": "susceptible",
+      "chinese": "易受影响的",
+      "example": "Their values are less flexible but also less susceptible to outside pressures. to wit 也就是说"
+    },
+    {
+      "word": "twitching",
+      "chinese": "颤动的",
+      "example": ""
+    },
+    {
+      "word": "wary",
+      "chinese": "慎重的",
+      "example": "I am wary of any arguments whatsoever that connect the pleasures of solitary reading to the public good."
+    }
+  ],
+  "Unit 11": [
+    {
+      "word": "abound",
+      "chinese": "大量存在",
+      "example": "Examples abound in the real world. almighty 万能的 We have this impression of an almighty"
+    },
+    {
+      "word": "amenable",
+      "chinese": "经得起检验的",
+      "example": "Some dual tasks do seem to be amenable to practice."
+    },
+    {
+      "word": "attentional blink",
+      "chinese": "眨眼",
+      "example": "注意瞬脱 During this time we are not able to see and recognize a second item. This limitation is known as the “attentional"
+    },
+    {
+      "word": "bottleneck",
+      "chinese": "瓶颈",
+      "example": "New studies have identified a bottleneck in our brains that some say means we are fundamentally incapable"
+    },
+    {
+      "word": "chirp",
+      "chinese": "叽喳而鸣",
+      "example": "When they hear a bird chirp, they have to say “ba.” concurrently 同时地"
+    },
+    {
+      "word": "congested",
+      "chinese": "拥堵的",
+      "example": ""
+    },
+    {
+      "word": "cortex",
+      "chinese": "大脑皮层",
+      "example": ""
+    },
+    {
+      "word": "crippling",
+      "chinese": "极其严重的",
+      "example": "We have this impression of an almighty complex brain, and yet we have very humbling and crippling limits. dearth"
+    },
+    {
+      "word": "discretion",
+      "chinese": "谨慎，灵活决定",
+      "example": "It uses discretion: sometimes it chooses to delay one task while completing another. dual"
+    },
+    {
+      "word": "dud",
+      "chinese": "无用的人",
+      "example": "If Alun hires a dud, the consequences are unlikely to be fatal. elite 精英，中坚分子"
+    },
+    {
+      "word": "elicitation",
+      "chinese": "引出",
+      "example": "启发 An electronic sound should elicit a “ko.” evolve evolution"
+    },
+    {
+      "word": "进化，发展",
+      "chinese": "演变，进化",
+      "example": "We probably never needed to do more than one thing at a time, and so we haven’t evolved to be able to."
+    },
+    {
+      "word": "executive",
+      "chinese": "完成，执行",
+      "example": "执行，实现 执行的，实施的 Some people can execute two tasks simultaneously as competently as if they"
+    },
+    {
+      "word": "flummoxed",
+      "chinese": "困惑的",
+      "example": "When Marois shows them an image and then immediately plays them a sound, they’re flummoxed. hazard"
+    },
+    {
+      "word": "identical",
+      "chinese": "相同的",
+      "example": "This capacity shortage is thought to explain our astonishing inability to detect even huge changes in the scenes that are otherwise identical."
+    },
+    {
+      "word": "juggle",
+      "chinese": "尽力应付",
+      "example": "They can juggle more activities in 5 minutes than our ancestors did in a day. index finger 食指"
+    },
+    {
+      "word": "hands-free kit",
+      "chinese": "免提设备",
+      "example": "Using a hands-free kit did not improve a driver’s response time. postpone postponement"
+    },
+    {
+      "word": "延迟",
+      "chinese": "延期，延缓，延迟",
+      "example": "If you show an image and play a sound at the same time, one task is postponed. precipitous 急剧下降"
+    },
+    {
+      "word": "prioritise",
+      "chinese": "优先考虑",
+      "example": "Dual-task interference is just the evidence of a strategy used by the brain to prioritise multiple activities. queue"
+    },
+    {
+      "word": "sobering",
+      "chinese": "发人深省的",
+      "example": "The basic facts remain sobering. skeletal-motor response 骨骼运动反应"
+    },
+    {
+      "word": "speculate",
+      "chinese": "猜测",
+      "example": "He speculates that the brain connections that they use may be somehow special."
+    },
+    {
+      "word": "stimulant",
+      "chinese": "刺激",
+      "example": "刺激，激发 刺激 刺激物，兴奋剂 A third limitation is that choosing a"
+    },
+    {
+      "word": "stuck",
+      "chinese": "被卡住的",
+      "example": "There are at least three points where we seem to get stuck. subconscious 下意识的"
+    },
+    {
+      "word": "underperformance",
+      "chinese": "表现不佳",
+      "example": "表现不佳 The people who think they are multitasking are probably just underperforming in all. upbeat"
+    },
+    {
+      "word": "visual stimulus",
+      "chinese": "视觉刺激",
+      "example": ""
+    }
+  ]
+}
