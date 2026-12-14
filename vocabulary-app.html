@@ -995,50 +995,67 @@
         }
         
         async function exportAllData() {
-            const progress = await getAllProgress();
-            const stats = await new Promise((resolve, reject) => {
-                const transaction = db.transaction(['statistics'], 'readonly');
-                const store = transaction.objectStore('statistics');
-                const request = store.getAll();
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-            
-            return {
-                exportDate: new Date().toISOString(),
-                version: 1,
-                progress,
-                statistics: stats
-            };
-        }
-        
-        async function importAllData(data) {
-            if (!data || data.version !== 1) {
-                throw new Error('无效的数据格式');
-            }
-            
-            // Clear existing data
-            await clearAllProgressInternal();
-            
-            // Import progress
-            const transaction = db.transaction(['progress', 'statistics'], 'readwrite');
-            const progressStore = transaction.objectStore('progress');
-            const statsStore = transaction.objectStore('statistics');
-            
-            for (const p of data.progress) {
-                progressStore.put(p);
-            }
-            
-            for (const s of data.statistics) {
-                statsStore.put(s);
-            }
-            
+            // Snapshot both stores in the same read transaction.
             return new Promise((resolve, reject) => {
-                transaction.oncomplete = () => resolve();
-                transaction.onerror = () => reject(transaction.error);
+                const tx = db.transaction(['progress', 'statistics'], 'readonly');
+                const progress = tx.objectStore('progress').getAll();
+                const stats = tx.objectStore('statistics').getAll();
+                tx.onabort = () => reject(tx.error || new Error('读取进度失败'));
+                tx.oncomplete = () => resolve({
+                    exportDate: new Date().toISOString(), version: 1,
+                    progress: progress.result, statistics: stats.result
+                });
             });
         }
-        
+
+        function validateBackup(data) {
+            if (data?.version !== 1 || !Array.isArray(data.progress) || !Array.isArray(data.statistics)) {
+                throw new Error('备份格式不完整，原记录未修改');
+            }
+            const words = new Set();
+            for (const row of data.progress) {
+                if (typeof row?.word !== 'string' || !row.word.trim() || words.has(row.word)
+                    || ['learned', 'mastered', 'difficult'].some(k => k in row && typeof row[k] !== 'boolean')
+                    || ['lastReview', 'nextReview', 'srsLevel'].some(k =>
+                        k in row && (!Number.isFinite(row[k]) || row[k] < 0))) {
+                    throw new Error('备份包含无效或重复的词条');
+                }
+                words.add(row.word);
+            }
+            const dates = new Set();
+            for (const row of data.statistics) {
+                const date = row?.date;
+                if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)
+                    || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date
+                    || dates.has(date) || ['wordsLearned', 'wordsReviewed'].some(k =>
+                        !Number.isSafeInteger(row[k]) || row[k] < 0)) {
+                    throw new Error('备份包含无效或重复的日期统计');
+                }
+                dates.add(date);
+            }
+        }
+
+        async function importAllData(data) {
+            validateBackup(data);
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['progress', 'statistics'], 'readwrite');
+                let failure;
+                tx.oncomplete = () => resolve();
+                tx.onabort = () => reject(failure || tx.error || new Error('导入已回滚'));
+                try {
+                    for (const name of ['progress', 'statistics']) {
+                        const store = tx.objectStore(name);
+                        store.clear();
+                        for (const row of data[name]) store.put(row);
+                    }
+                } catch (error) {
+                    // Synchronous DataError/DataCloneError do not automatically abort a transaction.
+                    failure = error;
+                    tx.abort();
+                }
+            });
+        }
+
         async function clearAllProgressInternal() {
             return new Promise((resolve, reject) => {
                 const transaction = db.transaction(['progress', 'statistics'], 'readwrite');
